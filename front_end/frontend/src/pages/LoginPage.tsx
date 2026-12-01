@@ -8,6 +8,9 @@ function LoginPage() {
   const userId: number | null = null;
   const currentName = "";
 
+  const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
+  const [userDietaryRestrictions, setUserDietaryRestrictions] = useState<string[]>([]);
+
   return (
     <div>
       <div>
@@ -61,6 +64,20 @@ function LoginPage() {
             onChange={(event) => setPassword(event.target.value)}
           />
           <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <div>
+        <h1>Dietary Restrictions</h1>
+        <form>
+          <label htmlFor="dietaryRestrictions">Select dietary restrictions:</label>
+          <select
+            id="dietaryRestrictions"
+            name="dietaryRestrictions"
+            multiple
+            value={userDietaryRestrictions}
+            onChange={(e) => {
+
         </form>
       </div>
     </div>
