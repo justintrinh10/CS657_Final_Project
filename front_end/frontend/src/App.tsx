@@ -1,83 +1,28 @@
-import { useEffect, useState } from "react";
-import { getRecipes, type Recipe } from "./services/api";
+import { useState } from "react";
+import LoginPage from "./pages/LoginPage";
+import RecipesPage from "./pages/RecipesPage";
+import ShoppingListPage from "./pages/ShoppingListPage";
+
+type Page = "recipes" | "login" | "shopping-list";
 
 function App() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-
-  useEffect(() => {
-    getRecipes().then(setRecipes).catch(console.error);
-  }, []);
+  const [page, setPage] = useState<Page>("recipes");
 
   return (
-    <div>
-      <h1>Recipe Application</h1>
+    <>
+      <nav>
+        <button onClick={() => setPage("recipes")}>Recipes</button>
+        <button onClick={() => setPage("login")}>Login</button>
+        <button onClick={() => setPage("shopping-list")}>Shopping list</button>
+      </nav>
 
-      {recipes.map(recipe => (
-        <div key={recipe.recipe_id}>
-          <h2>{recipe.name}</h2>
-          <p>{recipe.description}</p>
-          <p>{recipe.cuisine}</p>
-          <p>{recipe.difficulty}</p>
-        </div>
-      ))}
-    </div>
+      <main>
+        {page === "recipes" && <RecipesPage />}
+        {page === "login" && <LoginPage />}
+        {page === "shopping-list" && <ShoppingListPage />}
+      </main>
+    </>
   );
 }
-
-function login_page() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-
-  const [user_id, setUserId] = useState<number | null>(null);
-  let current_username = "";
-
-  return (
-    <div>
-      <div>
-        {user_id ? (
-          <h1>Welcome, {current_username}</h1>
-        ) : (
-          <h1>Please log in</h1>
-        )}
-      </div>
-
-      <div>
-        <h1>Create Account</h1>
-        <form>
-          <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-          <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
-          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <button type="submit">Create Account</button>
-        </form>
-      </div>
-
-      <div>
-        <h1>Login Page</h1>
-        <form>
-          <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-          <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <button type="submit">Login</button>
-        </form>
-      </div>
-    </div>
-  )
-}
-
-function get_name(user_id: number): string {
-
-}
-
-function recipes_page() {
-
-}
-
-function shopping_list_page() {
-
-}
-
-function 
 
 export default App;
