@@ -70,6 +70,12 @@ class PasswordCheck(BaseModel):
 
 @router.post("/password_match")
 def password_match(credentials: PasswordCheck):
+    if user_exists(credentials.user_id) is False:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
 
@@ -80,12 +86,6 @@ def password_match(credentials: PasswordCheck):
             """, (credentials.user_id,))
 
             user = cur.fetchone()
-
-            if user is None:
-                raise HTTPException(
-                    status_code=404,
-                    detail="User not found"
-                )
 
             if user["password_hash"] != credentials.password:
                 raise HTTPException(
@@ -122,6 +122,17 @@ def create_user(user: UserCreate):
                 )
 
                 new_user = cur.fetchone()
+
+                cur.execute("""
+                INSERT INTO wishlist (user_id)
+                VALUES (%s)
+                """, (new_user[0],))
+
+                cur.execute("""
+                INSERT INTO pantry (user_id)
+                VALUES (%s)
+                """, (new_user[0],))
+
                 return {
                     "user_id": new_user[0],
                     "name": new_user[1],
@@ -218,16 +229,21 @@ def remove_dietary_restriction(user_id: int, dietary_id: int):
                     detail="Failed to remove dietary restriction"
                 )
 
-@router.get("/{user_id}/possible_recipes_dietary_restrictions")
-def get_possible_recipes_dietary_restrictions(user_id: int):
+def user_exists(user_id: int) -> bool:
     with get_connection() as conn:
-        with conn.cursor(row_factory=dict_row) as cur:
+        with conn.cursor() as cur:
             cur.execute(
                 "SELECT 1 FROM users WHERE user_id = %s",
                 (user_id,)
             )
-            if cur.fetchone() is None:
-                raise HTTPException(status_code=404, detail="User not found")
+            return cur.fetchone() is not None
+
+@router.get("/{user_id}/possible_recipes_dietary_restrictions")
+def get_possible_recipes_dietary_restrictions(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
                 SELECT r.recipe_id
@@ -253,3 +269,109 @@ def get_possible_recipes_dietary_restrictions(user_id: int):
                 )
 
             return possible_recipes
+
+@router.get("/{user_id}/pantry_id")
+def get_user_pantry_id(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT pantry_id
+                FROM pantry
+                WHERE user_id = %s
+            """, (user_id,))
+
+            pantry = cur.fetchone()
+
+            if not pantry:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Pantry not found for the given user"
+                )
+
+            return pantry
+
+@router.get("/{user_id}/wishlist_id")
+def get_user_wishlist_id(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT wishlist_id
+                FROM wishlist
+                WHERE user_id = %s
+            """, (user_id,))
+
+            wishlist = cur.fetchone()
+
+            if not wishlist:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Wishlist not found for the given user"
+                )
+
+            return wishlist
+
+@router.get("/{user_id}/pantry")
+def get_user_pantry(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+
+    pantry_id_response = get_user_pantry_id(user_id)
+    pantry_id = pantry_id_response["pantry_id"]
+    
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT i.ingredient_id
+                FROM pantry_entry AS pe
+                JOIN ingredient AS i 
+                    ON pe.ingredient_id = i.ingredient_id
+                WHERE pe.pantry_id = %s
+            """, (pantry_id,))
+
+            pantry_ingredients = cur.fetchall()
+
+            if not pantry_ingredients:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No pantry ingredients found for the given user"
+                )
+
+            return pantry_ingredients
+
+@router.get("/{user_id}/wishlist")
+def get_user_wishlist(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+
+    wishlist_id_response = get_user_wishlist_id(user_id)
+    wishlist_id = wishlist_id_response["wishlist_id"]
+    
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT recipe_id
+                FROM wishlist_entry AS we
+                JOIN recipe AS r
+                    ON we.recipe_id = r.recipe_id
+                WHERE we.wishlist_id = %s
+            """, (wishlist_id,))
+
+            wishlist_ingredients = cur.fetchall()
+
+            if not wishlist_ingredients:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No wishlist ingredients found for the given user"
+                )
+
+            return wishlist_ingredients
