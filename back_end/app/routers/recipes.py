@@ -88,3 +88,51 @@ def get_recipe_ingredients(recipe_id: int):
                 )
 
             return ingredients
+
+@router.get("/{recipe_id}/cost")
+def get_recipe_cost(recipe_id: int):
+    
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+
+            cur.execute("""
+                SELECT SUM(i.price * r.quantity) AS total_cost
+                FROM ingredient AS i
+                JOIN recipe_ingredient_requirement AS r
+                    ON r.ingredient_id = i.ingredient_id
+                WHERE r.recipe_id = %s
+            """, (recipe_id,))
+
+            total_cost = cur.fetchone()
+
+            if total_cost is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Cost not found for the given recipe"
+                )
+
+            return total_cost
+
+@router.get("/{recipe_id}/calories")
+def get_recipe_calories(recipe_id: int):
+    
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+
+            cur.execute("""
+                SELECT SUM(i.calories * r.quantity) AS total_calories
+                FROM ingredient AS i
+                JOIN recipe_ingredient_requirement AS r
+                    ON r.ingredient_id = i.ingredient_id
+                WHERE r.recipe_id = %s
+            """, (recipe_id,))
+
+            total_calories = cur.fetchone()
+
+            if total_calories is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Calories not found for the given recipe"
+                )
+
+            return total_calories
