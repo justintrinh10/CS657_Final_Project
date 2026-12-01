@@ -1,14 +1,23 @@
 import { useEffect, useState } from "react";
 import Modal from "../components/Modal";
-import { getRecipes, type Recipe } from "../services/api";
+import { getRecipes, type Recipe, getRecipeIngredients, type Ingredient} from "../services/api";
 
 function RecipesPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
+  const [selectedRecipeIngredients, setSelectedRecipeIngredients] = useState<Ingredient[]>([]);
 
   useEffect(() => {
     getRecipes().then(setRecipes).catch(console.error);
   }, []);
+
+  useEffect(() => {
+    if (selectedRecipe) {
+      getRecipeIngredients(selectedRecipe.recipe_id).then(setSelectedRecipeIngredients).catch(console.error);
+    } else {
+      setSelectedRecipeIngredients([]);
+    }
+  }, [selectedRecipe]);
 
   return (
     <div>
@@ -34,6 +43,14 @@ function RecipesPage() {
               <span>Total time: {selectedRecipe.total_time || "Not specified"}</span>
               <span>Servings: {selectedRecipe.servings ?? "Not specified"}</span>
               <span><b>Procedure Steps:</b> {selectedRecipe.procedure_steps || "Not specified"}</span>
+              <span><b>Ingredients:</b></span>
+              <ul>
+                {selectedRecipeIngredients.map((ingredient) => (
+                  <li key={ingredient.ingredient_id}>
+                    {ingredient.name}: {ingredient.quantity} {ingredient.units}
+                  </li>
+                ))}
+              </ul>
             </div>
           </>
         )}

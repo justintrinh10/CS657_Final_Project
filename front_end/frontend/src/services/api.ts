@@ -20,3 +20,23 @@ export async function getRecipes(): Promise<Recipe[]> {
 
     return response.json();
 }
+
+export interface Ingredient {
+    ingredient_id: number;
+    name: string;
+    description: string | null;
+    price: number | null;
+    calories: number | null;
+    quantity: number | null;
+    units: string | null;
+}
+
+export async function getRecipeIngredients(recipeId: number): Promise<Ingredient[]> {
+    const response = await fetch(`${API_URL}/recipes/${recipeId}/ingredients/`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch recipe ingredients");
+    }
+
+    return response.json();
+}
