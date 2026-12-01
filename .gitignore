@@ -1,2 +1,9 @@
 # Kaggle dataset - Food Images
 database/kaggle_dataset/Food Images/
+
+venv/
+__pycache__/
+node_modules/
+dist/
+.env
+.DS_Store
