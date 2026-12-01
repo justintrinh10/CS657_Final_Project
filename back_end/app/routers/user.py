@@ -330,7 +330,7 @@ def get_user_pantry(user_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT i.ingredient_id
+                SELECT i.ingredient_id, pe.quantity, pe.unit
                 FROM pantry_entry AS pe
                 JOIN ingredient AS i 
                     ON pe.ingredient_id = i.ingredient_id
@@ -363,6 +363,37 @@ def get_user_wishlist(user_id: int):
                 FROM wishlist_entry AS we
                 JOIN recipe AS r
                     ON we.recipe_id = r.recipe_id
+                WHERE we.wishlist_id = %s
+            """, (wishlist_id,))
+
+            wishlist_recipes = cur.fetchall()
+
+            if not wishlist_recipes:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No wishlist recipes found for the given user"
+                )
+
+            return wishlist_recipes
+
+@router.get("/{user_id}/wishlist_ingredients")
+def get_user_wishlist_ingredients(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+
+    wishlist_id_response = get_user_wishlist_id(user_id)
+    wishlist_id = wishlist_id_response["wishlist_id"]
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT i.ingredient_id, ri.quantity, ri.unit
+                FROM wishlist_entry AS we
+                JOIN recipe_ingredient_requirement AS ri
+                    ON we.recipe_id = ri.recipe_id
+                JOIN ingredient AS i
+                    ON ri.ingredient_id = i.ingredient_id
                 WHERE we.wishlist_id = %s
             """, (wishlist_id,))
 
