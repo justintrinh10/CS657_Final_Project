@@ -66,20 +66,6 @@ function LoginPage() {
           <button type="submit">Login</button>
         </form>
       </div>
-
-      <div>
-        <h1>Dietary Restrictions</h1>
-        <form>
-          <label htmlFor="dietaryRestrictions">Select dietary restrictions:</label>
-          <select
-            id="dietaryRestrictions"
-            name="dietaryRestrictions"
-            multiple
-            value={userDietaryRestrictions}
-            onChange={(e) => {
-
-        </form>
-      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 import LoginPage from "./pages/LoginPage";
 import RecipesPage from "./pages/RecipesPage";
 import ShoppingListPage from "./pages/ShoppingListPage";

@@ -1,6 +1,6 @@
 function ShoppingListPage() {
   return (
-
+    <div></div>
   );
 }
 

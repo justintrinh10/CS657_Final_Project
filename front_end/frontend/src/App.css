@@ -182,3 +182,40 @@
     border-right-color: var(--border);
   }
 }
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: var(--shadow);
+  }
+}
+
+.recipes-list {
+  display: grid;
+  gap: 16px;
+  width: 75%;
+  margin-inline: auto;
+}
+
+.recipe-card {
+  text-align: left;
+}
+
+.recipe-card h2 {
+  font-size: 20px;
+}
+
+.recipe-card p,
+.recipe-info {
+  font-size: 16px;
+}
+
+.recipe-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
