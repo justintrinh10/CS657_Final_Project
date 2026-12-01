@@ -13,8 +13,7 @@ def get_recipes():
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT recipe_id, name, description,
-                       total_time, servings, cuisine, difficulty
+                SELECT recipe_id, name, description, total_time, servings, cuisine, difficulty
                 FROM recipe
                 ORDER BY recipe_id
             """)
@@ -50,7 +49,7 @@ def get_recipe(recipe_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT *
+                SELECT name, description, total_time, servings, cuisine, difficulty
                 FROM recipe
                 WHERE recipe_id = %s
             """, (recipe_id,))
@@ -105,7 +104,7 @@ def get_recipe_cost(recipe_id: int):
 
             total_cost = cur.fetchone()
 
-            if total_cost is None:
+            if total_cost[0] is None:
                 raise HTTPException(
                     status_code=404,
                     detail="Cost not found for the given recipe"
@@ -129,10 +128,105 @@ def get_recipe_calories(recipe_id: int):
 
             total_calories = cur.fetchone()
 
-            if total_calories is None:
+            if total_calories[0] is None:
                 raise HTTPException(
                     status_code=404,
                     detail="Calories not found for the given recipe"
                 )
 
             return total_calories
+
+@router.get("/{recipe_id}/dietary_restrictions")
+def get_recipe_dietary_restrictions(recipe_id: int):
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT DISTINCT d.name
+                FROM dietary_restrictions AS d
+                JOIN ingredient_dietary_restrictions AS i
+                    ON i.dietary_id = d.dietary_id
+                JOIN recipe_ingredient_requirement AS r
+                    ON r.ingredient_id = i.ingredient_id
+                WHERE r.recipe_id = %s
+            """, (recipe_id,))
+
+            dietary_restrictions = cur.fetchall()
+
+            if not dietary_restrictions:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Dietary restrictions not found for the given recipe"
+                )
+
+            return dietary_restrictions
+
+@router.get("/get_recipes_by_cuisine/{cuisine_name}")
+def get_recipes_by_cuisine(cuisine_name: str):
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT recipe_id
+                FROM recipe
+                WHERE cuisine = %s
+            """, (cuisine_name,))
+
+            recipes = cur.fetchall()
+
+            if not recipes:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No recipes found for the given cuisine"
+                )
+
+            return recipes
+
+@router.get("/get_dietary_restriction_id_by_name/{dietary_restriction_name}")
+def get_dietary_restriction_id_by_name(dietary_restriction_name: str):
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT dietary_id
+                FROM dietary_restrictions
+                WHERE name = %s
+            """, (dietary_restriction_name,))
+
+            dietary_restriction = cur.fetchone()
+
+            if not dietary_restriction:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Dietary restriction not found"
+                )
+
+            return dietary_restriction
+
+@router.get("/get_recipes_by_dietary_restriction/{dietary_id}")
+def get_recipes_by_dietary_restriction(dietary_id: int):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT DISTINCT r.recipe_id
+                FROM recipe AS r
+                JOIN recipe_ingredient_requirement AS ri
+                    ON ri.recipe_id = r.recipe_id
+                JOIN ingredient_dietary_restrictions AS i
+                    ON i.ingredient_id = ri.ingredient_id
+                WHERE i.dietary_id = %s
+            """, (dietary_id,))
+
+            recipes = cur.fetchall()
+
+            if not recipes:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No recipes found for the given dietary restriction"
+                )
+
+            return recipes
