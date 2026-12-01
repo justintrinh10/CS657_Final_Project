@@ -73,13 +73,11 @@ def get_recipe_ingredients(recipe_id: int):
 
             cur.execute("""
                 SELECT i.name, i.description, i.price, i.calories, r.quantity, r.units
-                FROM ingredient i
-                WHERE i.ingredient_id IN (
-                    SELECT ingredient_id
-                    FROM recipe_ingredient_requirement r
-                    WHERE r.recipe_id = %s
-                )
-                """), (recipe_id,)
+                FROM ingredient AS i
+                JOIN recipe_ingredient_requirement AS r
+                    ON r.ingredient_id = i.ingredient_id
+                WHERE r.recipe_id = %s
+            """, (recipe_id,))
 
             ingredients = cur.fetchall()
 

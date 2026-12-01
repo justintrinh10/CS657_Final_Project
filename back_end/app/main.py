@@ -1,7 +1,10 @@
 from fastapi import FastAPI
+from app.routers import recipes
 
 app = FastAPI()
 
-@app.get("/")
-def root():
-    return {"message": "Recipe API is running"}
+app.include_router(
+    recipes.router,
+    prefix="/recipes",
+    tags=["Recipes"]
+)
