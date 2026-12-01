@@ -31,6 +31,26 @@ export async function getRecipeSearch(searchTerm: string): Promise<Recipe[]> {
     return response.json();
 }
 
+export async function getRecipeCost(recipeId: number): Promise<[number]> {
+    const response = await fetch(`${API_URL}/recipes/${recipeId}/cost`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch recipe cost");
+    }
+
+    return response.json();
+}
+
+export async function getRecipeCalories(recipeId: number): Promise<[number]> {
+    const response = await fetch(`${API_URL}/recipes/${recipeId}/calories`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch recipe calories");
+    }
+
+    return response.json();
+}
+
 export interface Ingredient {
     ingredient_id: number;
     name: string;
