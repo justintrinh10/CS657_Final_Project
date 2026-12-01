@@ -1,0 +1,10 @@
+dietary_id,name,description
+1,Gluten-free,Keyword-matched ingredients may contain gluten; heuristic only.
+2,Dairy-free,Keyword-matched ingredients may contain dairy; heuristic only.
+3,Egg-free,Keyword-matched ingredients may contain egg; heuristic only.
+4,Soy-free,Keyword-matched ingredients may contain soy; heuristic only.
+5,Peanut-free,Keyword-matched ingredients may contain peanuts; heuristic only.
+6,Tree-nut-free,Keyword-matched ingredients may contain tree nuts; heuristic only.
+7,Fish-free,Keyword-matched ingredients may contain fish; heuristic only.
+8,Shellfish-free,Keyword-matched ingredients may contain shellfish; heuristic only.
+9,Sesame-free,Keyword-matched ingredients may contain sesame; heuristic only.
