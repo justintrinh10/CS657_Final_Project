@@ -128,3 +128,100 @@ def create_user(user: UserCreate):
                     status_code=409,
                     detail="Username or email already exists"
                 )
+
+@router.post("/add_dietary_restriction/{user_id}/{restriction}")
+def add_dietary_restriction(user_id: int, restriction: str):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO user_dietary_restrictions (user_id, dietary_id)
+                    SELECT %s, dietary_id
+                    FROM dietary_restrictions
+                    WHERE name = %s
+                    """,
+                    (user_id, restriction)
+                )
+                conn.commit()
+                return {"message": "Dietary restriction added successfully"}
+            except Exception:
+                conn.rollback()
+                raise HTTPException(
+                    status_code=400,
+                    detail="Failed to add dietary restriction"
+                )
+
+@router.get("/get_dietary_restrictions/{user_id}")
+def get_dietary_restrictions(user_id: int):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT d.dietary_id
+                FROM dietary_restrictions d
+                JOIN user_dietary_restrictions ud
+                    ON d.dietary_id = ud.dietary_id
+                WHERE ud.user_id = %s
+            """, (user_id,))
+
+            dietary_restrictions = cur.fetchall()
+
+            if not dietary_restrictions:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Dietary restrictions not found for the given user"
+                )
+
+            return dietary_restrictions
+
+@router.delete("/remove_dietary_restriction/{user_id}/{dietary_id}")
+def remove_dietary_restriction(user_id: int, dietary_id: int):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            try:
+                cur.execute(
+                    """
+                    DELETE FROM user_dietary_restrictions
+                    WHERE user_id = %s AND dietary_id = %s
+                    """,
+                    (user_id, dietary_id)
+                )
+                conn.commit()
+                return {"message": "Dietary restriction removed successfully"}
+            except Exception:
+                conn.rollback()
+                raise HTTPException(
+                    status_code=400,
+                    detail="Failed to remove dietary restriction"
+                )
+
+@router.get("/{user_id}/possible_recipes_dietary_restrictions")
+def get_possible_recipes_dietary_restrictions(user_id: int):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT r.recipe_id
+                FROM recipe AS r
+                EXCEPT
+                SELECT r.recipe_id
+                FROM recipe AS r
+                JOIN recipe_ingredient_requirement AS ri
+                    ON r.recipe_id = ri.recipe_id
+                JOIN ingredient_dietary_restrictions AS id
+                    ON ri.ingredient_id = id.ingredient_id
+                JOIN user_dietary_restrictions AS ud
+                    ON id.dietary_id = ud.dietary_id
+                WHERE ud.user_id = %s
+            """, (user_id, ))
+
+            possible_recipes = cur.fetchall()
+
+            if not possible_recipes:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No possible recipes found for the given user's dietary restrictions"
+                )
+
+            return possible_recipes
