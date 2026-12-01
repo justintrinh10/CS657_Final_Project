@@ -1,4 +1,6 @@
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from psycopg.errors import ForeignKeyViolation, UniqueViolation
 from psycopg.rows import dict_row
 
 from app.database import get_connection
@@ -61,16 +63,21 @@ def get_user_id_by_email(email: str):
 
             return user
 
-@router.get("/password_match/{user_id}/{password}")
-def password_match(user_id: int, password: str):
+class PasswordCheck(BaseModel):
+    user_id: int
+    password: str
+
+
+@router.post("/password_match")
+def password_match(credentials: PasswordCheck):
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT user_id, password
+                SELECT user_id, password_hash
                 FROM users
                 WHERE user_id = %s
-            """, (user_id,))
+            """, (credentials.user_id,))
 
             user = cur.fetchone()
 
@@ -80,15 +87,16 @@ def password_match(user_id: int, password: str):
                     detail="User not found"
                 )
 
-            if user['password'] != password:
+            if user["password_hash"] != credentials.password:
                 raise HTTPException(
                     status_code=401,
                     detail="Password does not match"
                 )
 
-            return user
+            return {"user_id": user["user_id"]}
 
-class UserCreate():
+
+class UserCreate(BaseModel):
     name: str
     email: str
     username: str
@@ -122,7 +130,7 @@ def create_user(user: UserCreate):
                     "created_at": new_user[4]
                 }
 
-            except Exception:
+            except UniqueViolation:
                 conn.rollback()
                 raise HTTPException(
                     status_code=409,
@@ -143,13 +151,27 @@ def add_dietary_restriction(user_id: int, restriction: str):
                     """,
                     (user_id, restriction)
                 )
+                if cur.rowcount == 0:
+                    conn.rollback()
+                    raise HTTPException(
+                        status_code=404,
+                        detail="Dietary restriction not found"
+                    )
                 conn.commit()
                 return {"message": "Dietary restriction added successfully"}
-            except Exception:
+            except HTTPException:
+                raise
+            except UniqueViolation:
                 conn.rollback()
                 raise HTTPException(
-                    status_code=400,
-                    detail="Failed to add dietary restriction"
+                    status_code=409,
+                    detail="Dietary restriction already added"
+                )
+            except ForeignKeyViolation:
+                conn.rollback()
+                raise HTTPException(
+                    status_code=404,
+                    detail="User not found"
                 )
 
 @router.get("/get_dietary_restrictions/{user_id}")
@@ -200,6 +222,12 @@ def remove_dietary_restriction(user_id: int, dietary_id: int):
 def get_possible_recipes_dietary_restrictions(user_id: int):
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(
+                "SELECT 1 FROM users WHERE user_id = %s",
+                (user_id,)
+            )
+            if cur.fetchone() is None:
+                raise HTTPException(status_code=404, detail="User not found")
 
             cur.execute("""
                 SELECT r.recipe_id
