@@ -13,7 +13,7 @@ def get_recipes():
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT recipe_id, name, description, total_time, servings, cuisine, difficulty
+                SELECT recipe_id, name, description, total_time, servings, cuisine, difficulty, procedure_steps
                 FROM recipe
                 ORDER BY recipe_id
             """)
@@ -49,7 +49,7 @@ def get_recipe(recipe_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT name, description, total_time, servings, cuisine, difficulty
+                SELECT name, description, total_time, servings, cuisine, difficulty, procedure_steps
                 FROM recipe
                 WHERE recipe_id = %s
             """, (recipe_id,))

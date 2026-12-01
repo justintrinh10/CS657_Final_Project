@@ -203,6 +203,12 @@
 
 .recipe-card {
   text-align: left;
+  cursor: pointer;
+}
+
+.recipe-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .recipe-card h2 {
@@ -218,4 +224,52 @@
   display: flex;
   justify-content: space-between;
   margin-top: 12px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-content {
+  position: relative;
+  width: min(600px, 100%);
+  max-height: 80vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.modal-content h2 {
+  margin-right: 36px;
+}
+
+.recipe-modal-info {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-h);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
 }

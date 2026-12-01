@@ -8,6 +8,7 @@ export interface Recipe {
     servings: number | null;
     cuisine: string | null;
     difficulty: string | null;
+    procedure_steps: string | null;
 }
 
 export async function getRecipes(): Promise<Recipe[]> {
