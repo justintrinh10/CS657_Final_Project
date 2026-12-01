@@ -1,0 +1,27 @@
+.search-container {
+  display: flex;
+  gap: 8px;
+  width: 75%;
+  margin: 0 auto 24px;
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.search-container button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .search-container {
+    width: calc(100% - 32px);
+  }
+}

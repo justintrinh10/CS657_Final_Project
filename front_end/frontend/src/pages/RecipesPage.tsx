@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import Modal from "../components/Modal";
-import { getRecipes, type Recipe, getRecipeIngredients, type Ingredient} from "../services/api";
+import SearchBar from "../components/SearchBar";
+import { getRecipes, getRecipeSearch, type Recipe, getRecipeIngredients, type Ingredient} from "../services/api";
 
 function RecipesPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [selectedRecipeIngredients, setSelectedRecipeIngredients] = useState<Ingredient[]>([]);
+  const [search, setSearch] = useState<string>("");
 
   useEffect(() => {
     getRecipes().then(setRecipes).catch(console.error);
@@ -19,9 +21,17 @@ function RecipesPage() {
     }
   }, [selectedRecipe]);
 
+  function searchRecipes() {
+    const searchTerm = search.trim();
+    const request = searchTerm ? getRecipeSearch(searchTerm) : getRecipes();
+    request.then(setRecipes).catch(console.error);
+  }
+
   return (
     <div>
       <h1>Recipes</h1>
+
+      <SearchBar search={search} setSearch={setSearch} onSearch={searchRecipes} />
 
       <div className="recipes-list">
         {recipes.map((recipe) => (

@@ -64,6 +64,28 @@ def get_recipe(recipe_id: int):
 
             return recipe
 
+@router.get("/search/{search_name}")
+def search_recipes(search_name: str):
+    
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT recipe_id, name, description, total_time, servings, cuisine, difficulty, procedure_steps
+                FROM recipe
+                WHERE name ILIKE %s
+            """, (f"%{search_name}%",))
+
+            recipes = cur.fetchall()
+
+            if not recipes:
+                raise HTTPException(
+                    status_code=404,
+                    detail="No recipes found matching the search criteria"
+                )
+
+            return recipes
+
 @router.get("/{recipe_id}/ingredients")
 def get_recipe_ingredients(recipe_id: int):
     
