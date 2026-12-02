@@ -203,6 +203,7 @@
 
 .recipe-filters {
   display: flex;
+  align-items: flex-end;
   justify-content: center;
   gap: 16px;
   width: 75%;
@@ -217,6 +218,10 @@
 
 .recipe-filters select {
   font: inherit;
+}
+
+.recipe-filters button {
+  white-space: nowrap;
 }
 
 @media (max-width: 600px) {

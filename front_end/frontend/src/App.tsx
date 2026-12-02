@@ -19,7 +19,7 @@ function App() {
       </nav>
 
       <main>
-        {page === "recipes" && <RecipesPage />}
+        {page === "recipes" && <RecipesPage userId={userId} />}
         {page === "login" && <LoginPage userId={userId} setUserId={setUserId} />}
         {page === "shopping-list" && <ShoppingListPage />}
       </main>

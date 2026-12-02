@@ -223,6 +223,16 @@ export async function getRecipesWithoutDietaryRestriction(dietaryId: number): Pr
     return response.json();
 }
 
+export async function getPossibleRecipesByUserDietaryRestrictions(userId: number): Promise<RecipeId[]> {
+    const response = await fetch(`${API_URL}/users/${userId}/possible_recipes_dietary_restrictions`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch recipes for user dietary restrictions");
+    }
+
+    return response.json();
+}
+
 export async function getRecipeDietaryRestrictions(recipeId: number): Promise<DietaryRestriction[]> {
     const response = await fetch(`${API_URL}/recipes/${recipeId}/dietary_restrictions`);
 

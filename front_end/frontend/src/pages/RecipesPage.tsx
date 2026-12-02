@@ -11,6 +11,7 @@ import {
   getCuisineOptions,
   getRecipesByCuisine,
   getRecipesWithoutDietaryRestriction,
+  getPossibleRecipesByUserDietaryRestrictions,
   getDietaryRestrictionOptions,
   type CuisineOption,
   type DietaryRestriction,
@@ -19,7 +20,7 @@ import {
   type Recipe,
 } from "../services/api";
 
-function RecipesPage() {
+function RecipesPage({ userId }: { userId: number | null }) {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [cuisines, setCuisines] = useState<CuisineOption[]>([]);
   const [filteredRecipes, setFilteredRecipes] = useState<Recipe[]>([]);
@@ -93,6 +94,19 @@ function RecipesPage() {
     request.then(setRecipes).catch(console.error);
   }
 
+  async function filterByUserDietaryRestrictions() {
+    if (userId === null) return;
+
+    getPossibleRecipesByUserDietaryRestrictions(userId)
+      .then((compatibleRecipes) => {
+        const recipeIds = new Set(compatibleRecipes.map((recipe) => recipe.recipe_id));
+        setFilteredRecipes((currentRecipes) =>
+          currentRecipes.filter((recipe) => recipeIds.has(recipe.recipe_id)),
+        );
+      })
+      .catch(console.error);
+  }
+
   return (
     <div>
       <h1>Recipes</h1>
@@ -118,6 +132,11 @@ function RecipesPage() {
             ))}
           </select>
         </label>
+        {userId !== null && (
+          <button type="button" onClick={filterByUserDietaryRestrictions}>
+            My dietary restrictions
+          </button>
+        )}
       </div>
 
       <div className="recipes-list">
