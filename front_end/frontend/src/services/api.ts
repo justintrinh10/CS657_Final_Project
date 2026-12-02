@@ -128,6 +128,64 @@ export interface Ingredient {
     units: string | null;
 }
 
+export interface IngredientOption {
+    ingredient_id: number;
+    name: string;
+}
+
+export interface PantryEntry {
+    ingredient_id: number;
+    name: string;
+    quantity: number;
+    units: string | null;
+}
+
+export async function getIngredientOptions(): Promise<IngredientOption[]> {
+    const response = await fetch(`${API_URL}/recipes/ingredients`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch ingredients");
+    }
+
+    return response.json();
+}
+
+export async function getUserPantry(userId: number): Promise<PantryEntry[]> {
+    const response = await fetch(`${API_URL}/users/${userId}/pantry`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch pantry");
+    }
+
+    return response.json();
+}
+
+export async function addPantryIngredient(
+    userId: number,
+    ingredientId: number,
+    quantity: number,
+): Promise<void> {
+    const response = await fetch(`${API_URL}/users/${userId}/pantry`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ingredient_id: ingredientId, quantity }),
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to add ingredient to pantry");
+    }
+}
+
+export async function removePantryIngredient(userId: number, ingredientId: number): Promise<void> {
+    const response = await fetch(`${API_URL}/users/${userId}/pantry/${ingredientId}`, {
+        method: "DELETE",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to remove ingredient from pantry");
+    }
+}
+
 export async function getRecipeIngredients(recipeId: number): Promise<Ingredient[]> {
     const response = await fetch(`${API_URL}/recipes/${recipeId}/ingredients/`);
 

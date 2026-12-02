@@ -1,37 +1,42 @@
 import { useEffect, useState } from "react";
 import {
+  addPantryIngredient,
+  getIngredientOptions,
+  getUserPantry,
   getWishlistedRecipes,
+  removePantryIngredient,
   removeWishlistedRecipe,
+  type IngredientOption,
+  type PantryEntry,
   type WishlistRecipe,
 } from "../services/api";
 
 function ShoppingListPage({ userId }: { userId: number | null }) {
-  return (
-    <WishlistSection userId={userId} />
-  );
-}
-
-function WishlistSection({ userId }: { userId: number | null }) {
-  const [recipes, setRecipes] = useState<WishlistRecipe[]>([]);
-
-  useEffect(() => {
-    if (userId !== null) {
-      getWishlistedRecipes(userId).then(setRecipes).catch(console.error);
-    }
-  }, [userId]);
-
   if (userId === null) {
     return (
       <div>
-        <h1>Wishlist</h1>
+        <h1>Shopping List</h1>
         <p>Please login</p>
       </div>
     );
   }
 
-  async function removeRecipe(recipeId: number) {
-    if (userId === null) return;
+  return (
+    <>
+      <WishlistSection userId={userId} />
+      <PantrySection userId={userId} />
+    </>
+  );
+}
 
+function WishlistSection({ userId }: { userId: number }) {
+  const [recipes, setRecipes] = useState<WishlistRecipe[]>([]);
+
+  useEffect(() => {
+    getWishlistedRecipes(userId).then(setRecipes).catch(console.error);
+  }, [userId]);
+
+  async function removeRecipe(recipeId: number) {
     try {
       await removeWishlistedRecipe(userId, recipeId);
       setRecipes(await getWishlistedRecipes(userId));
@@ -59,6 +64,90 @@ function WishlistSection({ userId }: { userId: number | null }) {
             <div>
               <span>Quantity in Wishlist: {recipe.quantity}</span>
             </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PantrySection({ userId }: { userId: number }) {
+  const [ingredients, setIngredients] = useState<PantryEntry[]>([]);
+  const [ingredientOptions, setIngredientOptions] = useState<IngredientOption[]>([]);
+  const [selectedIngredient, setSelectedIngredient] = useState("");
+  const [quantity, setQuantity] = useState("1");
+
+  useEffect(() => {
+    getIngredientOptions().then(setIngredientOptions).catch(console.error);
+    getUserPantry(userId).then(setIngredients).catch(console.error);
+  }, [userId]);
+
+  async function addIngredient() {
+    const ingredientId = Number(selectedIngredient);
+    const amount = Number(quantity);
+    if (!ingredientId || amount <= 0) return;
+
+    try {
+      await addPantryIngredient(userId, ingredientId, amount);
+      setIngredients(await getUserPantry(userId));
+      setSelectedIngredient("");
+      setQuantity("1");
+    } catch (error) {
+      console.error("Failed to add ingredient to pantry", error);
+    }
+  }
+
+  async function removeIngredient(ingredientId: number) {
+    try {
+      await removePantryIngredient(userId, ingredientId);
+      setIngredients(await getUserPantry(userId));
+    } catch (error) {
+      console.error("Failed to remove ingredient from pantry", error);
+    }
+  }
+
+  return (
+    <div>
+      <h1>Pantry</h1>
+      <div className="pantry-add-controls">
+        <select
+          value={selectedIngredient}
+          onChange={(event) => setSelectedIngredient(event.target.value)}
+        >
+          <option value="">Choose an ingredient</option>
+          {ingredientOptions.map((ingredient) => (
+            <option key={ingredient.ingredient_id} value={ingredient.ingredient_id}>
+              {ingredient.name}
+            </option>
+          ))}
+        </select>
+        <input
+          type="number"
+          min="0.01"
+          step="1"
+          value={quantity}
+          onChange={(event) => setQuantity(event.target.value)}
+        />
+        <button
+          type="button"
+          disabled={!selectedIngredient || Number(quantity) <= 0}
+          onClick={addIngredient}
+        >
+          Add
+        </button>
+      </div>
+      <div className="recipes-list">
+        {ingredients.length === 0 && <p>No pantry ingredients yet.</p>}
+        {ingredients.map((ingredient) => (
+          <div className="card recipe-card" key={ingredient.ingredient_id}>
+            <div className="wishlist-recipe-heading">
+              <h2>{ingredient.name}</h2>
+              <button type="button" onClick={() => removeIngredient(ingredient.ingredient_id)}>x</button>
+            </div>
+            <p>
+              Quantity: {ingredient.quantity}
+              {ingredient.units ? ` ${ingredient.units}` : ""}
+            </p>
           </div>
         ))}
       </div>

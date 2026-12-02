@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from psycopg.errors import ForeignKeyViolation, UniqueViolation
 from psycopg.rows import dict_row
 
@@ -122,6 +122,10 @@ class UserCreate(BaseModel):
     email: str
     username: str
     password: str
+
+class PantryEntryCreate(BaseModel):
+    ingredient_id: int
+    quantity: float = Field(gt=0)
 
 @router.post("/create_user")
 def create_user(user: UserCreate):
@@ -345,7 +349,7 @@ def get_user_pantry(user_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT i.ingredient_id, pe.quantity, pe.unit
+                SELECT i.ingredient_id, i.name, pe.quantity, pe.units
                 FROM pantry_entry AS pe
                 JOIN ingredient AS i 
                     ON pe.ingredient_id = i.ingredient_id
@@ -354,13 +358,45 @@ def get_user_pantry(user_id: int):
 
             pantry_ingredients = cur.fetchall()
 
-            if not pantry_ingredients:
-                raise HTTPException(
-                    status_code=404,
-                    detail="No pantry ingredients found for the given user"
-                )
-
             return pantry_ingredients
+
+@router.post("/{user_id}/pantry")
+def add_pantry_ingredient(user_id: int, entry: PantryEntryCreate):
+    pantry_id_response = get_user_pantry_id(user_id)
+    pantry_id = pantry_id_response["pantry_id"]
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            try:
+                cur.execute("""
+                    INSERT INTO pantry_entry (pantry_id, ingredient_id, quantity)
+                    VALUES (%s, %s, %s)
+                    ON CONFLICT (pantry_id, ingredient_id)
+                    DO UPDATE SET quantity = pantry_entry.quantity + EXCLUDED.quantity
+                    RETURNING ingredient_id, quantity
+                """, (pantry_id, entry.ingredient_id, entry.quantity))
+
+                return cur.fetchone()
+            except ForeignKeyViolation:
+                conn.rollback()
+                raise HTTPException(status_code=404, detail="Ingredient not found")
+
+@router.delete("/{user_id}/pantry/{ingredient_id}")
+def remove_pantry_ingredient(user_id: int, ingredient_id: int):
+    pantry_id_response = get_user_pantry_id(user_id)
+    pantry_id = pantry_id_response["pantry_id"]
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                DELETE FROM pantry_entry
+                WHERE pantry_id = %s AND ingredient_id = %s
+            """, (pantry_id, ingredient_id))
+
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Ingredient not found in pantry")
+
+            return {"message": "Ingredient removed from pantry"}
 
 @router.get("/{user_id}/wishlist")
 def get_user_wishlist(user_id: int):

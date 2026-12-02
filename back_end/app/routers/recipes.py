@@ -49,6 +49,18 @@ def get_cuisines():
 
             return cur.fetchall()
 
+@router.get("/ingredients")
+def get_ingredient_options():
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("""
+                SELECT ingredient_id, name
+                FROM ingredient
+                ORDER BY name
+            """)
+
+            return cur.fetchall()
+
 @router.get("/get_recipe_id_by_name/{recipe_name}")
 def get_recipe_by_name(recipe_name: str):
 

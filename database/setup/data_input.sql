@@ -15,16 +15,16 @@ SELECT setval(pg_get_serial_sequence('dietary_restrictions', 'dietary_id'), COAL
 
 -- Sample users are fictional; each password_hash is a bcrypt hash for demo data.
 INSERT INTO users (user_id, name, email, username, password_hash) OVERRIDING SYSTEM VALUE VALUES
-    (1, 'Alice Nguyen', 'alice.nguyen@example.test', 'alice_nguyen', '$2b$12$QE6VJDglmJk.rf2pAtx28uDRD5370X34OpJM9R1ymZKNgQfnxJys6'),
-    (2, 'Mateo Rivera', 'mateo.rivera@example.test', 'mateo_rivera', '$2b$12$L5.rKQhF42F8kejzClfpC.2oihTqCxylm54/ltx9.3QcxpOxGBjHm'),
-    (3, 'Priya Shah', 'priya.shah@example.test', 'priya_shah', '$2b$12$95HRwGX3wZaUtnmzqLyySu.BKstt6jU4YWvhkliA25EXOVZPd8Uty'),
-    (4, 'Daniel Kim', 'daniel.kim@example.test', 'daniel_kim', '$2b$12$Vf.F6gIuOlQvWApokVdpveHMFw8nJK2THJ3PWombUEGodtYdB91C6'),
-    (5, 'Sofia Martinez', 'sofia.martinez@example.test', 'sofia_martinez', '$2b$12$tUNJgbBM/4ARYnQNe6EpM.nKwMURLKakhpgpSW3DvYf72nAJVllqW'),
-    (6, 'Jordan Brooks', 'jordan.brooks@example.test', 'jordan_brooks', '$2b$12$e.nwtJbatwUYvtIkN/aTJuUgisj/Gpir2DfIDPggwDer8NEgVScGC'),
-    (7, 'Amina Hassan', 'amina.hassan@example.test', 'amina_hassan', '$2b$12$mvSqEQ9RZUaSpHH0xj4my.IqVtohWz0NuHRjTXQOi8Ms9eFa6XngC'),
-    (8, 'Ethan Chen', 'ethan.chen@example.test', 'ethan_chen', '$2b$12$9miSlW5m.tNAuxuA2R0n0uL8nWJGT9sACSk49qlKCmIUKrrNUbvDe'),
-    (9, 'Olivia Patel', 'olivia.patel@example.test', 'olivia_patel', '$2b$12$6Qjkkhnrvs53hmLkT8JCM..oA0yHw0hq01bSYaGdM0Pwr2sYCruc.'),
-    (10, 'Noah Thompson', 'noah.thompson@example.test', 'noah_thompson', '$2b$12$qO8rtgIOTWGM.Ugp9BilpuYtxy3hoJeVgdfMJkaMQoNPj0wzBNOdW');
+    (1, 'Alice Nguyen', 'alice.nguyen@example.test', 'alice_nguyen', '1234'),
+    (2, 'Mateo Rivera', 'mateo.rivera@example.test', 'mateo_rivera', '1234'),
+    (3, 'Priya Shah', 'priya.shah@example.test', 'priya_shah', '1234'),
+    (4, 'Daniel Kim', 'daniel.kim@example.test', 'daniel_kim', '1234'),
+    (5, 'Sofia Martinez', 'sofia.martinez@example.test', 'sofia_martinez', '1234'),
+    (6, 'Jordan Brooks', 'jordan.brooks@example.test', 'jordan_brooks', '1234'),
+    (7, 'Amina Hassan', 'amina.hassan@example.test', 'amina_hassan', '1234'),
+    (8, 'Ethan Chen', 'ethan.chen@example.test', 'ethan_chen', '1234'),
+    (9, 'Olivia Patel', 'olivia.patel@example.test', 'olivia_patel', '1234'),
+    (10, 'Noah Thompson', 'noah.thompson@example.test', 'noah_thompson', '1234');
 
 INSERT INTO wishlist (wishlist_id, user_id) OVERRIDING SYSTEM VALUE VALUES
     (1, 1), (2, 2), (3, 3), (4, 4), (5, 5),

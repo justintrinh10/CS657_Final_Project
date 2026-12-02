@@ -228,6 +228,10 @@
   .recipe-filters {
     width: calc(100% - 32px);
   }
+
+  .pantry-add-controls {
+    width: calc(100% - 32px);
+  }
 }
 
 .recipe-card {
@@ -253,6 +257,33 @@
 
 .wishlist-recipe-heading button {
   padding: 4px 10px;
+}
+
+.pantry-add-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 75%;
+  margin: 0 auto 24px;
+}
+
+.pantry-add-controls select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+}
+
+.pantry-add-controls input {
+  box-sizing: border-box;
+  width: 120px;
+  padding: 10px;
+  font: inherit;
+}
+
+.pantry-add-controls button {
+  padding: 10px 24px;
+  font: inherit;
 }
 
 .recipe-card p,
