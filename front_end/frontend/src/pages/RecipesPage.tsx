@@ -1,12 +1,23 @@
 import { useEffect, useState } from "react";
 import Modal from "../components/Modal";
 import SearchBar from "../components/SearchBar";
-import { getRecipes, getRecipeSearch, getRecipeCalories, getRecipeCost, type Recipe, getRecipeIngredients, type Ingredient} from "../services/api";
+import {
+  getRecipeCalories,
+  getRecipeCost,
+  getRecipeDietaryRestrictions,
+  getRecipeIngredients,
+  getRecipeSearch,
+  getRecipes,
+  type DietaryRestriction,
+  type Ingredient,
+  type Recipe,
+} from "../services/api";
 
 function RecipesPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [selectedRecipeIngredients, setSelectedRecipeIngredients] = useState<Ingredient[]>([]);
+  const [selectedRecipeDietaryRestrictions, setSelectedRecipeDietaryRestrictions] = useState<DietaryRestriction[]>([]);
   const [search, setSearch] = useState<string>("");
   const [recipeCalories, setRecipeCalories] = useState<number | null>(null);
   const [recipeCost, setRecipeCost] = useState<number | null>(null);
@@ -17,24 +28,18 @@ function RecipesPage() {
 
   useEffect(() => {
     if (selectedRecipe) {
-      getRecipeIngredients(selectedRecipe.recipe_id).then(setSelectedRecipeIngredients).catch(console.error);
-    } else {
+      setSelectedRecipeDietaryRestrictions([]);
       setSelectedRecipeIngredients([]);
-    }
-  }, [selectedRecipe]);
-
-  useEffect(() => {
-    if (selectedRecipe) {
-      getRecipeCalories(selectedRecipe.recipe_id).then((calories) => setRecipeCalories(calories[0])).catch(console.error);
-    } else {
       setRecipeCalories(null);
-    }
-  }, [selectedRecipe]);
-
-  useEffect(() => {
-    if (selectedRecipe) {
+      setRecipeCost(null);
+      getRecipeIngredients(selectedRecipe.recipe_id).then(setSelectedRecipeIngredients).catch(console.error);
+      getRecipeDietaryRestrictions(selectedRecipe.recipe_id).then(setSelectedRecipeDietaryRestrictions).catch(console.error);
+      getRecipeCalories(selectedRecipe.recipe_id).then((calories) => setRecipeCalories(calories[0])).catch(console.error);
       getRecipeCost(selectedRecipe.recipe_id).then((cost) => setRecipeCost(cost[0])).catch(console.error);
     } else {
+      setSelectedRecipeIngredients([]);
+      setSelectedRecipeDietaryRestrictions([]);
+      setRecipeCalories(null);
       setRecipeCost(null);
     }
   }, [selectedRecipe]);
@@ -80,6 +85,14 @@ function RecipesPage() {
                     {ingredient.name}: {ingredient.quantity} {ingredient.units}
                   </li>
                 ))}
+              </ul>
+              <span><b>Dietary Restrictions:</b></span>
+              <ul>
+                {selectedRecipeDietaryRestrictions.length > 0
+                  ? selectedRecipeDietaryRestrictions.map((restriction) => (
+                    <li key={restriction.name}>{restriction.name}</li>
+                  ))
+                  : <li>Not specified</li>}
               </ul>
             </div>
           </>

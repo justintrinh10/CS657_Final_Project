@@ -70,3 +70,17 @@ export async function getRecipeIngredients(recipeId: number): Promise<Ingredient
 
     return response.json();
 }
+
+export interface DietaryRestriction {
+    name: string;
+}
+
+export async function getRecipeDietaryRestrictions(recipeId: number): Promise<DietaryRestriction[]> {
+    const response = await fetch(`${API_URL}/recipes/${recipeId}/dietary_restrictions`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch recipe dietary restrictions");
+    }
+
+    return response.json();
+}
