@@ -171,6 +171,38 @@ export async function getDietaryRestrictionOptions(): Promise<DietaryRestriction
     return response.json();
 }
 
+export async function getUserDietaryRestrictions(userId: number): Promise<DietaryRestrictionOption[]> {
+    const response = await fetch(`${API_URL}/users/get_dietary_restrictions/${userId}`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch user dietary restrictions");
+    }
+
+    return response.json();
+}
+
+export async function addUserDietaryRestriction(userId: number, restriction: string): Promise<void> {
+    const response = await fetch(`${API_URL}/users/add_dietary_restriction/${userId}/${restriction}`, {
+        method: "POST",
+    });
+
+    if (!response.ok) {
+        throw new Error(response.status === 409
+            ? "That dietary restriction is already added"
+            : "Failed to add dietary restriction");
+    }
+}
+
+export async function removeUserDietaryRestriction(userId: number, dietaryId: number): Promise<void> {
+    const response = await fetch(`${API_URL}/users/remove_dietary_restriction/${userId}/${dietaryId}`, {
+        method: "DELETE",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to remove dietary restriction");
+    }
+}
+
 export async function getCuisineOptions(): Promise<CuisineOption[]> {
     const response = await fetch(`${API_URL}/recipes/cuisines`);
 

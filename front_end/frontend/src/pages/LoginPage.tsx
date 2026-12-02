@@ -1,8 +1,22 @@
 import { useState, useEffect } from "react";
-import { createUser, loginUser, getUserById } from "../services/api";
+import {
+  addUserDietaryRestriction,
+  createUser,
+  getDietaryRestrictionOptions,
+  getUserById,
+  getUserDietaryRestrictions,
+  loginUser,
+  removeUserDietaryRestriction,
+  type DietaryRestrictionOption,
+} from "../services/api";
 
-function LoginPage() {
-  const [user, setUser] = useState<number | null>(null);
+function LoginPage({
+  userId,
+  setUserId,
+}: {
+  userId: number | null;
+  setUserId: (userId: number | null) => void;
+}) {
   const [loginUsername, setLoginUsername] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [name, setName] = useState("");
@@ -11,23 +25,67 @@ function LoginPage() {
   const [newPassword, setNewPassword] = useState("");
   const [error, setError] = useState("");
   const [currentName, setCurrentName] = useState<string | null>(null);
+  const [dietaryOptions, setDietaryOptions] = useState<DietaryRestrictionOption[]>([]);
+  const [dietaryRestrictions, setDietaryRestrictions] = useState<DietaryRestrictionOption[]>([]);
+  const [selectedRestriction, setSelectedRestriction] = useState("");
 
   useEffect(() => {
-    if (user) {
-      (async () => {
-        try {
-          const userData = await getUserById(user);
-          setCurrentName(userData.name);
-        } catch (error) {
-          console.error("Failed to fetch user data", error);
-        }
-      })();
+    if (userId === null) return;
+
+    (async () => {
+      try {
+        const [userData, options, restrictions] = await Promise.all([
+          getUserById(userId),
+          getDietaryRestrictionOptions(),
+          getUserDietaryRestrictions(userId),
+        ]);
+        setCurrentName(userData.name);
+        setDietaryOptions(options);
+        setDietaryRestrictions(restrictions);
+      } catch (error) {
+        console.error("Failed to load user details", error);
+        setError("Failed to load user details and dietary restrictions");
+      }
+    })();
+  }, [userId]);
+
+  function handleLogout() {
+    setUserId(null);
+    setCurrentName(null);
+    setDietaryOptions([]);
+    setDietaryRestrictions([]);
+    setSelectedRestriction("");
+    setError("");
+  }
+
+  async function handleAddRestriction() {
+    if (userId === null || !selectedRestriction) return;
+
+    try {
+      await addUserDietaryRestriction(userId, selectedRestriction);
+      setDietaryRestrictions(await getUserDietaryRestrictions(userId));
+      setSelectedRestriction("");
+      setError("");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to add dietary restriction");
     }
-  }, [user]);
+  }
+
+  async function handleRemoveRestriction(dietaryId: number) {
+    if (userId === null) return;
+
+    try {
+      await removeUserDietaryRestriction(userId, dietaryId);
+      setDietaryRestrictions(await getUserDietaryRestrictions(userId));
+      setError("");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to remove dietary restriction");
+    }
+  }
 
   async function handleLogin() {
     try {
-      setUser(await loginUser(loginUsername, loginPassword));
+      setUserId(await loginUser(loginUsername, loginPassword));
       setError("");
     } catch {
       setError("Login failed");
@@ -36,7 +94,7 @@ function LoginPage() {
 
   async function handleCreateAccount() {
     try {
-      setUser(await createUser({name, email, username: newUsername, password: newPassword,}));
+      setUserId(await createUser({name, email, username: newUsername, password: newPassword,}));
       setError("");
     } catch (error) {
       setError(error instanceof Error ? error.message : "Could not create account");
@@ -45,16 +103,51 @@ function LoginPage() {
 
   return (
     <section className="auth-page">
-      {user ? (
+      {userId !== null ? (
         <>
           <h1>Welcome!</h1>
           <p>You are logged in as user {currentName}.</p>
-          <button type="button" onClick={() => setUser(null)}>Log out</button>
+          <div className="auth-form dietary-restrictions-card">
+            <h2>Dietary restrictions</h2>
+            <div className="dietary-restriction-controls">
+              <select
+                value={selectedRestriction}
+                onChange={(event) => setSelectedRestriction(event.target.value)}
+              >
+                <option value="">Choose a restriction</option>
+                {dietaryOptions.map((option) => (
+                  <option key={option.dietary_id} value={option.name}>{option.name}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                disabled={!selectedRestriction}
+                onClick={handleAddRestriction}
+              >
+                Add
+              </button>
+            </div>
+            {error && <p>{error}</p>}
+            <ul className="dietary-restriction-list">
+              {dietaryRestrictions.map((restriction) => (
+                <li key={restriction.dietary_id}>
+                  {restriction.name}
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveRestriction(restriction.dietary_id)}
+                  >
+                    x
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button type="button" onClick={handleLogout}>Log out</button>
         </>
       ) : (
         <>
           <h1>Please log in</h1>
-          {error && <p role="alert">{error}</p>}
+          {error && <p>{error}</p>}
           <div className="auth-forms">
             <div className="auth-form">
               <h2>Login</h2>

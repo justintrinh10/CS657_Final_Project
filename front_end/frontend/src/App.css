@@ -272,12 +272,59 @@
   text-align: left;
 }
 
+.dietary-restrictions-card {
+  box-sizing: border-box;
+  width: 75%;
+  margin: 0 auto 24px;
+}
+
 .auth-form input,
 .auth-form button {
   box-sizing: border-box;
   width: 100%;
   padding: 10px;
   font: inherit;
+}
+
+.dietary-restriction-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.dietary-restriction-controls select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+}
+
+.dietary-restriction-controls button {
+  width: auto;
+  flex: none;
+  padding: 10px 24px;
+}
+
+.dietary-restriction-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.dietary-restriction-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dietary-restriction-list button {
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .dietary-restrictions-card {
+    width: 100%;
+  }
 }
 
 .modal-backdrop {

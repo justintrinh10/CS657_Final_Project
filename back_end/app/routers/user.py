@@ -212,7 +212,7 @@ def get_dietary_restrictions(user_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT d.dietary_id
+                SELECT d.dietary_id, d.name
                 FROM dietary_restrictions d
                 JOIN user_dietary_restrictions ud
                     ON d.dietary_id = ud.dietary_id
@@ -220,12 +220,6 @@ def get_dietary_restrictions(user_id: int):
             """, (user_id,))
 
             dietary_restrictions = cur.fetchall()
-
-            if not dietary_restrictions:
-                raise HTTPException(
-                    status_code=404,
-                    detail="Dietary restrictions not found for the given user"
-                )
 
             return dietary_restrictions
 

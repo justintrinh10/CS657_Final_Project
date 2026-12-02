@@ -8,6 +8,7 @@ type Page = "recipes" | "login" | "shopping-list";
 
 function App() {
   const [page, setPage] = useState<Page>("recipes");
+  const [userId, setUserId] = useState<number | null>(null);
 
   return (
     <>
@@ -19,7 +20,7 @@ function App() {
 
       <main>
         {page === "recipes" && <RecipesPage />}
-        {page === "login" && <LoginPage />}
+        {page === "login" && <LoginPage userId={userId} setUserId={setUserId} />}
         {page === "shopping-list" && <ShoppingListPage />}
       </main>
     </>
