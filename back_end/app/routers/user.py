@@ -510,15 +510,13 @@ def get_user_shopping_list(user_id: int):
 
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
-            
+
             cur.execute("""
                 SELECT
                     i.ingredient_id,
                     i.name,
                     SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0) AS quantity,
-                    COALESCE(pe.units, MIN(ri.units)) AS units,
-                    (SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0))
-                        * i.price AS cost
+                    i.price * (SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0)) AS cost
 
                 FROM wishlist_entry we
 
@@ -538,13 +536,12 @@ def get_user_shopping_list(user_id: int):
                     i.ingredient_id,
                     i.name,
                     pe.quantity,
-                    pe.units,
                     i.price
 
                 HAVING SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0) > 0
 
                 ORDER BY i.name
-            """, (wishlist_id, pantry_id))
+            """, (pantry_id, wishlist_id))
 
             shopping_list_ingredients = cur.fetchall()
 
