@@ -20,6 +20,35 @@ def get_recipes():
 
             return cur.fetchall()
 
+@router.get("/dietary_restrictions")
+def get_dietary_restrictions():
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT dietary_id, name
+                FROM dietary_restrictions
+                ORDER BY name
+            """)
+
+            return cur.fetchall()
+
+@router.get("/cuisines")
+def get_cuisines():
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT DISTINCT cuisine
+                FROM recipe
+                WHERE cuisine IS NOT NULL
+                ORDER BY cuisine
+            """)
+
+            return cur.fetchall()
+
 @router.get("/get_recipe_id_by_name/{recipe_name}")
 def get_recipe_by_name(recipe_name: str):
 
@@ -198,12 +227,6 @@ def get_recipes_by_cuisine(cuisine_name: str):
 
             recipes = cur.fetchall()
 
-            if not recipes:
-                raise HTTPException(
-                    status_code=404,
-                    detail="No recipes found for the given cuisine"
-                )
-
             return recipes
 
 @router.get("/get_dietary_restriction_id_by_name/{dietary_restriction_name}")
@@ -228,12 +251,15 @@ def get_dietary_restriction_id_by_name(dietary_restriction_name: str):
 
             return dietary_restriction
 
-@router.get("/get_recipes_by_dietary_restriction/{dietary_id}")
+@router.get("/get_recipes_without_dietary_restriction/{dietary_id}")
 def get_recipes_by_dietary_restriction(dietary_id: int):
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
+                SELECT DISTINCT r.recipe_id
+                FROM recipe AS r
+                EXCEPT
                 SELECT DISTINCT r.recipe_id
                 FROM recipe AS r
                 JOIN recipe_ingredient_requirement AS ri
@@ -244,11 +270,5 @@ def get_recipes_by_dietary_restriction(dietary_id: int):
             """, (dietary_id,))
 
             recipes = cur.fetchall()
-
-            if not recipes:
-                raise HTTPException(
-                    status_code=404,
-                    detail="No recipes found for the given dietary restriction"
-                )
 
             return recipes

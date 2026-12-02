@@ -201,6 +201,30 @@
   margin-inline: auto;
 }
 
+.recipe-filters {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 75%;
+  margin: 0 auto 24px;
+}
+
+.recipe-filters label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.recipe-filters select {
+  font: inherit;
+}
+
+@media (max-width: 600px) {
+  .recipe-filters {
+    width: calc(100% - 32px);
+  }
+}
+
 .recipe-card {
   text-align: left;
   cursor: pointer;

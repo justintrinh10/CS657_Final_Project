@@ -8,23 +8,66 @@ import {
   getRecipeIngredients,
   getRecipeSearch,
   getRecipes,
+  getCuisineOptions,
+  getRecipesByCuisine,
+  getRecipesWithoutDietaryRestriction,
+  getDietaryRestrictionOptions,
+  type CuisineOption,
   type DietaryRestriction,
+  type DietaryRestrictionOption,
   type Ingredient,
   type Recipe,
 } from "../services/api";
 
 function RecipesPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [cuisines, setCuisines] = useState<CuisineOption[]>([]);
+  const [filteredRecipes, setFilteredRecipes] = useState<Recipe[]>([]);
+  const [dietaryRestrictionOptions, setDietaryRestrictionOptions] = useState<DietaryRestrictionOption[]>([]);
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [selectedRecipeIngredients, setSelectedRecipeIngredients] = useState<Ingredient[]>([]);
   const [selectedRecipeDietaryRestrictions, setSelectedRecipeDietaryRestrictions] = useState<DietaryRestriction[]>([]);
   const [search, setSearch] = useState<string>("");
+  const [selectedCuisine, setSelectedCuisine] = useState<string>("");
+  const [selectedDietaryRestriction, setSelectedDietaryRestriction] = useState<number | null>(null);
   const [recipeCalories, setRecipeCalories] = useState<number | null>(null);
   const [recipeCost, setRecipeCost] = useState<number | null>(null);
 
   useEffect(() => {
     getRecipes().then(setRecipes).catch(console.error);
+    getCuisineOptions().then(setCuisines).catch(console.error);
+    getDietaryRestrictionOptions().then(setDietaryRestrictionOptions).catch(console.error);
   }, []);
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function filterRecipes() {
+      let filtered = recipes;
+
+      if (selectedCuisine) {
+        const cuisineRecipes = await getRecipesByCuisine(selectedCuisine);
+        filtered = filtered.filter((recipe) =>
+          cuisineRecipes.some((cuisineRecipe) => cuisineRecipe.recipe_id === recipe.recipe_id),
+        );
+      }
+
+      if (selectedDietaryRestriction !== null) {
+        const restrictionRecipes = await getRecipesWithoutDietaryRestriction(selectedDietaryRestriction);
+        filtered = filtered.filter((recipe) =>
+          restrictionRecipes.some((restrictionRecipe) => restrictionRecipe.recipe_id === recipe.recipe_id),
+        );
+      }
+
+      if (isCurrent) setFilteredRecipes(filtered);
+    }
+
+    filterRecipes().catch(console.error);
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [recipes, selectedCuisine, selectedDietaryRestriction]);
 
   useEffect(() => {
     if (selectedRecipe) {
@@ -56,8 +99,29 @@ function RecipesPage() {
 
       <SearchBar search={search} setSearch={setSearch} onSearch={searchRecipes} />
 
+      <div className="recipe-filters">
+        <label>
+          Cuisine
+          <select value={selectedCuisine} onChange={(event) => setSelectedCuisine(event.target.value)}>
+            <option value="">All cuisines</option>
+            {cuisines.map(({ cuisine }) => (
+              <option key={cuisine} value={cuisine}>{cuisine}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Dietary restriction: Does Not
+          <select value={selectedDietaryRestriction ?? ""} onChange={(event) => setSelectedDietaryRestriction(event.target.value ? Number(event.target.value) : null)}>
+            <option value="">All restrictions</option>
+            {dietaryRestrictionOptions.map((restriction) => (
+              <option key={restriction.dietary_id} value={restriction.dietary_id}>{restriction.name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
       <div className="recipes-list">
-        {recipes.map((recipe) => (
+        {filteredRecipes.map((recipe) => (
           recipe_entry(recipe, () => setSelectedRecipe(recipe))
         ))}
       </div>
