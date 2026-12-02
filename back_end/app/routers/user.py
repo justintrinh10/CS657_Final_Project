@@ -374,7 +374,8 @@ def get_user_wishlist(user_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT recipe_id
+                SELECT r.recipe_id, r.name, r.description, r.total_time, r.servings,
+                       r.cuisine, r.difficulty, r.procedure_steps
                 FROM wishlist_entry AS we
                 JOIN recipe AS r
                     ON we.recipe_id = r.recipe_id
@@ -383,13 +384,29 @@ def get_user_wishlist(user_id: int):
 
             wishlist_recipes = cur.fetchall()
 
-            if not wishlist_recipes:
-                raise HTTPException(
-                    status_code=404,
-                    detail="No wishlist recipes found for the given user"
-                )
-
             return wishlist_recipes
+
+@router.delete("/{user_id}/wishlist/{recipe_id}")
+def remove_wishlisted_recipe(user_id: int, recipe_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                DELETE FROM wishlist_entry
+                WHERE wishlist_id = (
+                    SELECT wishlist_id
+                    FROM wishlist
+                    WHERE user_id = %s
+                )
+                AND recipe_id = %s
+            """, (user_id, recipe_id))
+
+            if cur.rowcount == 0:
+                raise HTTPException(status_code=404, detail="Recipe not found in wishlist")
+
+            return {"message": "Recipe removed from wishlist"}
 
 @router.get("/{user_id}/wishlist_ingredients")
 def get_user_wishlist_ingredients(user_id: int):

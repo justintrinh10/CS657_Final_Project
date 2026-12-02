@@ -21,7 +21,7 @@ function App() {
       <main>
         {page === "recipes" && <RecipesPage userId={userId} />}
         {page === "login" && <LoginPage userId={userId} setUserId={setUserId} />}
-        {page === "shopping-list" && <ShoppingListPage />}
+        {page === "shopping-list" && <ShoppingListPage userId={userId} />}
       </main>
     </>
   );

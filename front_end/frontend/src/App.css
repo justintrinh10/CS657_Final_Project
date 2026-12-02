@@ -244,6 +244,17 @@
   font-size: 20px;
 }
 
+.wishlist-recipe-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wishlist-recipe-heading button {
+  padding: 4px 10px;
+}
+
 .recipe-card p,
 .recipe-info {
   font-size: 16px;

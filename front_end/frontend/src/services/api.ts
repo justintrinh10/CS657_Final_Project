@@ -242,3 +242,23 @@ export async function getRecipeDietaryRestrictions(recipeId: number): Promise<Di
 
     return response.json();
 }
+
+export async function getWishlistedRecipes(userId: number): Promise<Recipe[]> {
+    const response = await fetch(`${API_URL}/users/${userId}/wishlist`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch wishlisted recipes");
+    }
+
+    return response.json();
+}
+
+export async function removeWishlistedRecipe(userId: number, recipeId: number): Promise<void> {
+    const response = await fetch(`${API_URL}/users/${userId}/wishlist/${recipeId}`, {
+        method: "DELETE",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to remove recipe from wishlist");
+    }
+}
