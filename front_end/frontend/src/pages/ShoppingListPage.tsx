@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { getWishlistedRecipes, removeWishlistedRecipe, type Recipe } from "../services/api";
+import {
+  getWishlistedRecipes,
+  removeWishlistedRecipe,
+  type WishlistRecipe,
+} from "../services/api";
 
 function ShoppingListPage({ userId }: { userId: number | null }) {
   return (
@@ -8,7 +12,7 @@ function ShoppingListPage({ userId }: { userId: number | null }) {
 }
 
 function WishlistSection({ userId }: { userId: number | null }) {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [recipes, setRecipes] = useState<WishlistRecipe[]>([]);
 
   useEffect(() => {
     if (userId !== null) {
@@ -51,6 +55,9 @@ function WishlistSection({ userId }: { userId: number | null }) {
             <div className="recipe-info">
               <span>Cuisine: {recipe.cuisine || "Not specified"}</span>
               <span>Difficulty: {recipe.difficulty || "Not specified"}</span>
+            </div>
+            <div>
+              <span>Quantity in Wishlist: {recipe.quantity}</span>
             </div>
           </div>
         ))}

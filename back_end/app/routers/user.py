@@ -374,8 +374,7 @@ def get_user_wishlist(user_id: int):
         with conn.cursor(row_factory=dict_row) as cur:
 
             cur.execute("""
-                SELECT r.recipe_id, r.name, r.description, r.total_time, r.servings,
-                       r.cuisine, r.difficulty, r.procedure_steps
+                SELECT r.recipe_id, r.name, r.description, r.total_time, r.servings, r.cuisine, r.difficulty, r.procedure_steps, we.quantity
                 FROM wishlist_entry AS we
                 JOIN recipe AS r
                     ON we.recipe_id = r.recipe_id
@@ -385,6 +384,26 @@ def get_user_wishlist(user_id: int):
             wishlist_recipes = cur.fetchall()
 
             return wishlist_recipes
+
+@router.post("/{user_id}/wishlist/{recipe_id}")
+def add_wishlisted_recipe(user_id: int, recipe_id: int):
+    wishlist = get_user_wishlist_id(user_id)
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            try:
+                cur.execute("""
+                    INSERT INTO wishlist_entry (wishlist_id, recipe_id, quantity)
+                    VALUES (%s, %s, 1)
+                    ON CONFLICT (wishlist_id, recipe_id)
+                    DO UPDATE SET quantity = wishlist_entry.quantity + 1
+                    RETURNING recipe_id, quantity
+                """, (wishlist["wishlist_id"], recipe_id))
+
+                return cur.fetchone()
+            except ForeignKeyViolation:
+                conn.rollback()
+                raise HTTPException(status_code=404, detail="Recipe not found")
 
 @router.delete("/{user_id}/wishlist/{recipe_id}")
 def remove_wishlisted_recipe(user_id: int, recipe_id: int):

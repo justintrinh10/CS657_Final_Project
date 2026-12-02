@@ -13,6 +13,7 @@ import {
   getRecipesWithoutDietaryRestriction,
   getPossibleRecipesByUserDietaryRestrictions,
   getDietaryRestrictionOptions,
+  addWishlistedRecipe,
   type CuisineOption,
   type DietaryRestriction,
   type DietaryRestrictionOption,
@@ -107,6 +108,12 @@ function RecipesPage({ userId }: { userId: number | null }) {
       .catch(console.error);
   }
 
+  async function addRecipeToWishlist(recipeId: number) {
+    if (userId === null) return;
+
+    await addWishlistedRecipe(userId, recipeId).catch(console.error);
+  }
+
   return (
     <div>
       <h1>Recipes</h1>
@@ -178,6 +185,14 @@ function RecipesPage({ userId }: { userId: number | null }) {
                   : <li>Not specified</li>}
               </ul>
             </div>
+            {userId !== null && (
+              <button
+                type="button"
+                onClick={() => addRecipeToWishlist(selectedRecipe.recipe_id)}
+              >
+                Add to wishlist
+              </button>
+            )}
           </>
         )}
       </Modal>

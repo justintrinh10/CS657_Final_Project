@@ -74,6 +74,10 @@ export interface Recipe {
     procedure_steps: string | null;
 }
 
+export interface WishlistRecipe extends Recipe {
+    quantity: number;
+}
+
 export async function getRecipes(): Promise<Recipe[]> {
     const response = await fetch(`${API_URL}/recipes/`);
 
@@ -243,11 +247,23 @@ export async function getRecipeDietaryRestrictions(recipeId: number): Promise<Di
     return response.json();
 }
 
-export async function getWishlistedRecipes(userId: number): Promise<Recipe[]> {
+export async function getWishlistedRecipes(userId: number): Promise<WishlistRecipe[]> {
     const response = await fetch(`${API_URL}/users/${userId}/wishlist`);
 
     if (!response.ok) {
         throw new Error("Failed to fetch wishlisted recipes");
+    }
+
+    return response.json();
+}
+
+export async function addWishlistedRecipe(userId: number, recipeId: number): Promise<{ recipe_id: number; quantity: number }> {
+    const response = await fetch(`${API_URL}/users/${userId}/wishlist/${recipeId}`, {
+        method: "POST",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to add recipe to wishlist");
     }
 
     return response.json();
