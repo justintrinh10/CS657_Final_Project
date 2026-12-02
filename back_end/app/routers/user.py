@@ -21,6 +21,27 @@ def get_users():
 
             return cur.fetchall()
 
+@router.get("/{user_id}")
+def get_user(user_id: int):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+
+            cur.execute("""
+                SELECT user_id, name, email, username, created_at
+                FROM users
+                WHERE user_id = %s
+            """, (user_id,))
+
+            user = cur.fetchone()
+
+            if user is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="User not found"
+                )
+
+            return user
+
 @router.get("/get_user_id_by_username/{username}")
 def get_user_id_by_username(username: str):
     with get_connection() as conn:
@@ -144,7 +165,7 @@ def create_user(user: UserCreate):
             except UniqueViolation:
                 conn.rollback()
                 raise HTTPException(
-                    status_code=409,
+                    status_code=404,
                     detail="Username or email already exists"
                 )
 

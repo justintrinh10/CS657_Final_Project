@@ -1,72 +1,122 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createUser, loginUser, getUserById } from "../services/api";
 
 function LoginPage() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [user, setUser] = useState<number | null>(null);
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const userId: number | null = null;
-  const currentName = "";
+  const [newUsername, setNewUsername] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [error, setError] = useState("");
+  const [currentName, setCurrentName] = useState<string | null>(null);
 
-  const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
-  const [userDietaryRestrictions, setUserDietaryRestrictions] = useState<string[]>([]);
+  useEffect(() => {
+    if (user) {
+      (async () => {
+        try {
+          const userData = await getUserById(user);
+          setCurrentName(userData.name);
+        } catch (error) {
+          console.error("Failed to fetch user data", error);
+        }
+      })();
+    }
+  }, [user]);
+
+  async function handleLogin() {
+    try {
+      setUser(await loginUser(loginUsername, loginPassword));
+      setError("");
+    } catch {
+      setError("Login failed");
+    }
+  }
+
+  async function handleCreateAccount() {
+    try {
+      setUser(await createUser({name, email, username: newUsername, password: newPassword,}));
+      setError("");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Could not create account");
+    }
+  }
 
   return (
-    <div>
-      <div>
-        {userId ? <h1>Welcome, {currentName}</h1> : <h1>Please log in</h1>}
-      </div>
+    <section className="auth-page">
+      {user ? (
+        <>
+          <h1>Welcome!</h1>
+          <p>You are logged in as user {currentName}.</p>
+          <button type="button" onClick={() => setUser(null)}>Log out</button>
+        </>
+      ) : (
+        <>
+          <h1>Please log in</h1>
+          {error && <p role="alert">{error}</p>}
+          <div className="auth-forms">
+            <div className="auth-form">
+              <h2>Login</h2>
+              <input
+                type="text"
+                placeholder="Username"
+                value={loginUsername}
+                onChange={(event) => setLoginUsername(event.target.value)}
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                value={loginPassword}
+                onChange={(event) => setLoginPassword(event.target.value)}
+              />
+              <button
+                type="button"
+                disabled={!loginUsername || !loginPassword}
+                onClick={handleLogin}
+              >
+                Login
+              </button>
+            </div>
 
-      <div>
-        <h1>Create Account</h1>
-        <form>
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          <input
-            type="text"
-            placeholder="Name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-          <button type="submit">Create Account</button>
-        </form>
-      </div>
-
-      <div>
-        <h1>Login Page</h1>
-        <form>
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          <button type="submit">Login</button>
-        </form>
-      </div>
-    </div>
+            <div className="auth-form">
+              <h2>Create Account</h2>
+              <input
+                type="text"
+                placeholder="Name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+              <input
+                type="text"
+                placeholder="Username"
+                value={newUsername}
+                onChange={(event) => setNewUsername(event.target.value)}
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+              />
+              <button
+                type="button"
+                disabled={!name || !email || !newUsername || !newPassword}
+                onClick={handleCreateAccount}
+              >
+                Create Account
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 

@@ -1,5 +1,68 @@
 const API_URL = "http://localhost:8000";
 
+export async function loginUser(username: string, password: string): Promise<number> {
+    const userResponse = await fetch(`${API_URL}/users/get_user_id_by_username/${username}`,);
+
+    if (!userResponse.ok) {
+        throw new Error("Invalid username or password");
+    }
+
+    const { user_id: userId }: { user_id: number } = await userResponse.json();
+    const passwordResponse = await fetch(`${API_URL}/users/password_match`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: userId, password }),
+    });
+
+    if (!passwordResponse.ok) {
+        throw new Error("Invalid username or password");
+    }
+
+    return userId;
+}
+
+export async function createUser(user: {
+    name: string;
+    email: string;
+    username: string;
+    password: string;
+}): Promise<number> {
+    const response = await fetch(`${API_URL}/users/create_user`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(user),
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            response.status === 404
+                ? "That username or email is already in use"
+                : "Could not create account",
+        );
+    }
+
+    const { user_id }: { user_id: number } = await response.json();
+    return user_id;
+}
+
+export interface User {
+    user_id: number;
+    name: string;
+    email: string;
+    username: string;
+    created_at: string;
+}
+
+export async function getUserById(userId: number): Promise<User> {
+    const response = await fetch(`${API_URL}/users/${userId}`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch user");
+    }
+
+    return response.json();
+}
+
 export interface Recipe {
     recipe_id: number;
     name: string;
