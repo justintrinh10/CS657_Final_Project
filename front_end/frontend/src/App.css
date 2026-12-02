@@ -286,6 +286,19 @@
   font: inherit;
 }
 
+.shopping-list-total {
+  width: 75%;
+  margin: 16px auto;
+  font-weight: bold;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .shopping-list-total {
+    width: calc(100% - 32px);
+  }
+}
+
 .recipe-card p,
 .recipe-info {
   font-size: 16px;

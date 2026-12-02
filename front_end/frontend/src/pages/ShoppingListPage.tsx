@@ -3,11 +3,13 @@ import {
   addPantryIngredient,
   getIngredientOptions,
   getUserPantry,
+  getUserShoppingList,
   getWishlistedRecipes,
   removePantryIngredient,
   removeWishlistedRecipe,
   type IngredientOption,
   type PantryEntry,
+  type ShoppingListEntry,
   type WishlistRecipe,
 } from "../services/api";
 
@@ -157,11 +159,36 @@ function PantrySection({ userId }: { userId: number }) {
 }
 
 function ShoppingListSection({ userId }: { userId: number }) {
-  const [shoppingList, setShoppingList] = useState<PantryEntry[]>([]);
+  const [shoppingList, setShoppingList] = useState<ShoppingListEntry[]>([]);
+  const totalCost = shoppingList.reduce((total, ingredient) => total + (ingredient.cost ?? 0), 0);
+  const hasAllCosts = shoppingList.every((ingredient) => ingredient.cost !== null);
+
+  useEffect(() => {
+    getUserShoppingList(userId).then(setShoppingList).catch(console.error);
+  }, [userId]);
 
   return (
     <div>
       <h1>Shopping List</h1>
+      <button type="button" onClick={() => getUserShoppingList(userId).then(setShoppingList).catch(console.error)}>
+        Refresh
+      </button>
+      <p>Ingredients needed for your wishlist:</p>
+      <div className="recipes-list">
+        {shoppingList.length === 0 && <p>No ingredients needed for your wishlist.</p>}
+        {shoppingList.map((ingredient) => (
+          <div className="card recipe-card" key={ingredient.ingredient_id}>
+            <h2>{ingredient.name}</h2>
+            <p>Quantity: {ingredient.quantity}</p>
+            <p>
+              Cost: {ingredient.cost === null ? "Not available" : `$${ingredient.cost.toFixed(2)}`}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="shopping-list-total">
+        Total cost: {hasAllCosts ? `$${totalCost.toFixed(2)}` : "Not available"}
+      </p>
     </div>
   );
 }

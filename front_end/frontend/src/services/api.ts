@@ -140,6 +140,13 @@ export interface PantryEntry {
     units: string | null;
 }
 
+export interface ShoppingListEntry {
+    ingredient_id: number;
+    name: string;
+    quantity: number;
+    cost: number | null;
+}
+
 export async function getIngredientOptions(): Promise<IngredientOption[]> {
     const response = await fetch(`${API_URL}/recipes/ingredients`);
 
@@ -155,6 +162,16 @@ export async function getUserPantry(userId: number): Promise<PantryEntry[]> {
 
     if (!response.ok) {
         throw new Error("Failed to fetch pantry");
+    }
+
+    return response.json();
+}
+
+export async function getUserShoppingList(userId: number): Promise<ShoppingListEntry[]> {
+    const response = await fetch(`${API_URL}/users/${userId}/shopping_list`);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch shopping list");
     }
 
     return response.json();
