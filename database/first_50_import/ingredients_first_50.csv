@@ -12,85 +12,81 @@ ingredient_id,name,description,price,calories
 11,apples,Produce,0.40,45
 12,olive oil,Pantry ingredient,0.65,884
 13,red onion,Produce,0.40,45
-14,apple cider vinegar,Produce,0.40,45
+14,apple cider vinegar,Pantry ingredient,0.40,45
 15,white miso,Pantry ingredient,0.60,200
 16,all-purpose flour,Grain or bread,0.35,300
 17,dry white wine,Pantry ingredient,0.60,200
-18,chicken broth,Meat or poultry,1.75,220
+18,chicken broth,Pantry ingredient,1.75,220
 19,pepper,Pantry ingredient,1.00,280
-20,egg whites,Pantry ingredient,0.60,200
+20,egg whites,Eggs,0.60,200
 21,potatoes,Produce,0.40,45
 22,thyme,Produce,0.40,45
 23,parsley,Produce,0.40,45
 24,evaporated milk,Dairy,0.65,160
 25,milk,Dairy,0.65,160
-26,garlic powder,Produce,0.40,45
-27,onion powder,Produce,0.40,45
+26,garlic powder,Pantry ingredient,0.40,45
+27,onion powder,Pantry ingredient,0.40,45
 28,smoked paprika,Pantry ingredient,1.00,280
-29,cheddar,Pantry ingredient,0.60,200
+29,cheddar,Dairy,0.60,200
 30,full-fat cream cheese,Dairy,1.45,350
 31,elbow macaroni,Grain or bread,0.35,300
-32,round Italian loaf,Pantry ingredient,0.60,200
-33,sweet Italian sausage,Produce,1.75,220
+32,round Italian loaf,Grain or bread,0.60,200
+33,sweet Italian sausage,Meat or poultry,1.75,220
 34,onions,Produce,0.40,45
 35,celery,Produce,0.40,45
 36,garlic cloves,Produce,1.00,280
-37,eggs,Pantry ingredient,0.60,200
+37,eggs,Eggs,0.60,200
 38,heavy cream,Dairy,0.65,160
 39,turkey giblet stock,Meat or poultry,1.75,220
-40,Parmigiano-Reggiano,Pantry ingredient,0.60,200
+40,Parmigiano-Reggiano,Dairy,0.60,200
 41,dark brown sugar,Pantry ingredient,0.35,380
 42,hot water,Pantry ingredient,0.10,10
 43,bourbon,Pantry ingredient,0.60,200
 44,lemon juice,Produce,0.40,45
-45,apple butter,Produce,0.85,717
-46,orange twist and freshly grated,Produce,0.40,45
-47,chamomile tea bags,Meat or poultry,1.75,220
+45,apple butter,Pantry ingredient,0.85,717
+47,chamomile tea bags,Pantry ingredient,1.75,220
 48,reposado tequila,Pantry ingredient,0.60,200
 49,agave nectar,Pantry ingredient,0.60,200
 50,Grand Marnier,Pantry ingredient,0.60,200
 51,Amaro Averna,Pantry ingredient,0.60,200
-52,pat salted butter,Dairy,0.85,717
+52,salted butter,Dairy,0.85,717
 53,hot apple cider,Produce,0.40,45
 54,pink peppercorns,Pantry ingredient,1.00,280
-55,plus 2 lemon wheels,Produce,0.40,45
 56,granulated sugar,Pantry ingredient,0.35,380
 57,turmeric,Pantry ingredient,1.00,280
 58,Amontillado sherry,Pantry ingredient,0.60,200
-59,Turmeric Syrup,Pantry ingredient,0.35,380
-60,Dehydrated lemon wheel,Produce,0.40,45
+59,turmeric syrup,Pantry ingredient,0.35,380
+60,dehydrated lemon wheel,Produce,0.40,45
 61,assorted dals,Pantry ingredient,0.60,200
 62,white jasmine rice,Grain or bread,0.35,300
 63,pearl barley,Grain or bread,0.35,300
 64,bone-in lamb stew meat,Meat or poultry,1.75,220
 65,ginger,Produce,0.40,45
-66,shallots,Pantry ingredient,0.60,200
+66,shallots,Produce,0.60,200
 67,ghee,Dairy,0.85,717
-68,plus 1½ tsp. garam masala,Pantry ingredient,0.60,200
+68,garam masala,Pantry ingredient,0.60,200
 69,cayenne pepper,Pantry ingredient,1.00,280
-70,green Thai chiles,Pantry ingredient,0.60,200
-71,cilantro,Pantry ingredient,0.60,200
+70,green Thai chiles,Produce,0.60,200
+71,cilantro,Produce,0.60,200
 72,white onion,Produce,0.40,45
 73,limes,Produce,0.40,45
-74,cut into wedges,Pantry ingredient,0.60,200
 75,basic lentil soup,Pantry ingredient,0.60,200
 76,onion,Produce,0.40,45
 77,cumin,Pantry ingredient,1.00,280
 78,Aleppo pepper,Pantry ingredient,1.00,280
-79,tomato paste,Produce,0.40,45
+79,tomato paste,Pantry ingredient,0.40,45
 80,cumin seeds,Pantry ingredient,1.00,280
-81,salt and freshly ground black pepper,Pantry ingredient,0.05,0
-82,for finishing,Pantry ingredient,0.60,200
+81,salt and black pepper,Pantry ingredient,0.05,0
 83,chipotle in adobo sauce,Pantry ingredient,0.60,200
 84,garlic clove,Produce,1.00,280
 85,cornstarch,Pantry ingredient,0.60,200
-86,sharp,Pantry ingredient,0.60,200
+86,sharp cheddar,Dairy,0.60,200
 87,cream cheese,Dairy,1.45,350
 88,mayonnaise,Pantry ingredient,0.60,200
-89,jar diced pimento peppers,Pantry ingredient,1.00,280
-90,Chipotle Pepper Purée,Pantry ingredient,1.00,280
-91,bone-in,Pantry ingredient,0.60,200
-92,parsnips,Pantry ingredient,0.60,200
+89,diced pimento peppers,Pantry ingredient,1.00,280
+90,chipotle pepper purée,Pantry ingredient,1.00,280
+91,fully cooked spiral ham,Meat or poultry,0.60,200
+92,parsnips,Produce,0.60,200
 93,carrots,Produce,0.40,45
 94,maple syrup,Pantry ingredient,0.35,380
 95,unsweetened apple juice,Produce,0.40,45
@@ -102,231 +98,101 @@ ingredient_id,name,description,price,calories
 101,boiling potatoes,Produce,0.65,884
 102,Granny Smith apples,Produce,0.40,45
 103,butternut squash,Produce,0.85,717
-104,reduced-sodium chicken stock,Meat or poultry,1.75,220
+104,reduced-sodium chicken stock,Pantry ingredient,1.75,220
 105,water,Pantry ingredient,0.10,10
-106,Sour cream,Dairy,0.65,160
+106,sour cream,Dairy,0.65,160
 107,anchovies,Seafood,2.25,150
 108,Dijon mustard,Pantry ingredient,0.60,200
 109,lemons,Produce,0.40,45
-110,Parmesan,Pantry ingredient,0.60,200
+110,parmesan,Dairy,0.60,200
 111,country-style bread,Grain or bread,0.35,300
-112,romaine hearts,Pantry ingredient,0.60,200
-113,leaves separated,Pantry ingredient,0.60,200
-114,torn,Pantry ingredient,0.60,200
-115,skinless,Pantry ingredient,0.60,200
-116,large,Pantry ingredient,0.60,200
-117,Zest and juice of 1 lemon,Produce,0.40,45
+112,romaine hearts,Produce,0.60,200
+115,"boneless, skinless chicken thighs",Meat or poultry,0.60,200
+116,leeks,Produce,0.60,200
 118,long-grain white rice,Grain or bread,0.35,300
-119,low-sodium chicken broth,Meat or poultry,1.75,220
+119,low-sodium chicken broth,Pantry ingredient,1.75,220
 120,oil-packed anchovy fillet,Seafood,0.65,884
-121,drained capers,Pantry ingredient,0.60,200
-122,tender herb leaves,Pantry ingredient,0.60,200
+121,capers,Pantry ingredient,0.60,200
+122,tender herb leaves,Produce,0.60,200
 123,instant corn masa flour,Grain or bread,0.35,300
 124,lard,Pantry ingredient,0.60,200
-125,Diamond Crystal,Pantry ingredient,0.60,200
-126,guajillo,Pantry ingredient,0.60,200
+126,dried guajillo or New Mexico chiles,Pantry ingredient,0.60,200
 127,morita chiles,Pantry ingredient,0.60,200
 128,coriander,Pantry ingredient,1.00,280
 129,shrimp,Seafood,2.25,150
 130,agave syrup,Pantry ingredient,0.35,380
-131,avocado,Pantry ingredient,0.60,200
-132,cilantro leaves with tender stems,Pantry ingredient,0.60,200
-133,and lime wedges,Produce,0.40,45
+131,avocado,Produce,0.60,200
+132,cilantro leaves with tender stems,Produce,0.60,200
+133,lime wedges,Produce,0.40,45
 134,vegetable oil,Pantry ingredient,0.65,884
-135,corn tortillas,Pantry ingredient,0.60,200
-136,chorizo,Pantry ingredient,0.60,200
+135,corn tortillas,Grain or bread,0.60,200
+136,chorizo,Meat or poultry,0.60,200
 137,black beans,Pantry ingredient,0.60,200
-138,queso fresco,Pantry ingredient,0.60,200
-139,Cilantro leaves with tender stems and sliced avocado,Pantry ingredient,0.60,200
+138,queso fresco,Dairy,0.60,200
 140,virgin coconut oil,Pantry ingredient,0.65,884
-141,plátanos manzanos,Pantry ingredient,0.60,200
+141,plátanos manzanos,Produce,0.60,200
 142,unsweetened coconut milk yogurt,Dairy,0.65,160
 143,mangoes,Produce,0.40,45
-144,nuts,Pantry ingredient,0.60,200
+144,toasted nuts,Nuts or seeds,0.60,200
 145,seeds,Pantry ingredient,0.60,200
-146,and/or unsweetened shredded coconut,Pantry ingredient,0.60,200
-147,skin-on,Pantry ingredient,0.60,200
-148,small,Pantry ingredient,0.60,200
-149,grated,Pantry ingredient,0.60,200
+146,unsweetened shredded coconut,Pantry ingredient,0.60,200
+147,"bone-in, skin-on chicken thighs and drumsticks",Meat or poultry,0.60,200
+149,nutmeg,Pantry ingredient,0.60,200
 150,sage leaves,Produce,0.40,45
 151,lemon,Produce,0.40,45
-152,Strips of zest from 1 medium orange,Produce,0.40,45
+152,orange zest,Produce,0.40,45
 153,lime juice,Produce,0.40,45
-154,champagne vinegar,Meat or poultry,1.75,220
+154,champagne vinegar,Pantry ingredient,1.75,220
 155,sugar,Pantry ingredient,0.35,380
-156,plus ¾ teaspoon kosher salt,Pantry ingredient,0.05,0
-157,Thai chile,Pantry ingredient,0.60,200
+156,additional kosher salt,Pantry ingredient,0.05,0
+157,Thai chile,Produce,0.60,200
 158,beets,Produce,0.40,45
 159,white wine vinegar,Pantry ingredient,0.60,200
 160,cashews,Nuts or seeds,1.50,580
 161,sunchokes,Produce,0.40,45
 162,orange,Produce,0.40,45
-163,Pickled Orange-Ginger Puree,Produce,0.40,45
-164,tarragon,Pantry ingredient,0.60,200
-165,dill fronds,Pantry ingredient,0.60,200
-166,Sunchoke Chips,Produce,0.40,45
-167,pepitas,Grain or bread,0.35,300
+163,pickled orange-ginger puree,Produce,0.40,45
+164,tarragon,Produce,0.60,200
+165,dill fronds,Produce,0.60,200
+166,sunchoke chips,Produce,0.40,45
+167,pepitas,Nuts or seeds,0.35,300
 168,kale,Produce,0.40,45
-169,garlic,Produce,0.40,45
 170,chickpeas,Pantry ingredient,0.60,200
-171,coriander leaves,Pantry ingredient,1.00,280
-172,Sea salt and cracked black pepper,Pantry ingredient,0.05,0
-173,firmly packed grated pumpkin,Pantry ingredient,0.60,200
-174,Greek-style yogurt and hulled tahini,Dairy,1.50,580
+173,pumpkin,Produce,0.60,200
 175,honey,Pantry ingredient,0.35,380
-176,red chiles,Pantry ingredient,0.60,200
-177,pure maple syrup,Pantry ingredient,0.35,380
-178,chile flakes,Pantry ingredient,0.60,200
+176,red chiles,Produce,0.60,200
 179,almonds,Nuts or seeds,1.50,580
 180,cooked quinoa,Grain or bread,0.35,300
-181,torn mint leaves,Pantry ingredient,0.60,200
-182,wild rocket leaves,Pantry ingredient,0.60,200
-183,hulled tahini,Nuts or seeds,1.50,580
-184,Sea salt flakes,Pantry ingredient,0.05,0
-185,paneer,Pantry ingredient,0.60,200
+181,mint leaves,Produce,0.60,200
+182,wild rocket (arugula),Produce,0.60,200
+183,tahini,Nuts or seeds,1.50,580
+184,sea salt flakes,Pantry ingredient,0.05,0
+185,paneer,Dairy,0.60,200
 186,confectioners’ sugar,Pantry ingredient,0.35,380
 187,cardamom,Pantry ingredient,0.60,200
 188,semolina,Grain or bread,0.35,300
 189,golden raisins,Pantry ingredient,0.60,200
-190,whipped cream,Dairy,0.65,160
-191,for serving,Pantry ingredient,0.60,200
-192,Juice of 2 lemons,Produce,0.40,45
+190,whipped cream or sliced almonds,Dairy or nuts,0.65,160
 193,diced tomatoes,Produce,0.40,45
 194,spinach,Produce,0.40,45
-195,turkey,Meat or poultry,1.75,220
-196,R-Rated Onions,Produce,0.40,45
+195,ground turkey,Meat or poultry,1.75,220
+196,R-Rated onions,Produce,0.40,45
 197,red wine vinegar,Pantry ingredient,0.60,200
-198,eggs Parmigiano Reggiano,Pantry ingredient,0.60,200
-199,olive,Pantry ingredient,0.60,200
-200,regular soy sauce,Pantry ingredient,0.60,200
+200,soy sauce or tamari,Pantry ingredient,0.60,200
 201,kabocha squash,Produce,0.40,45
 202,low-sodium vegetable broth,Pantry ingredient,0.10,10
 203,broccolini,Produce,0.40,45
 204,wavy ramen noodles,Grain or bread,0.35,300
-205,Handful of cilantro leaves with tender stems,Pantry ingredient,0.60,200
 206,coconut oil,Pantry ingredient,0.65,884
-207,calabaza pumpkin,Pantry ingredient,0.60,200
-208,ají dulce pepper,Pantry ingredient,1.00,280
-209,coconut milk,Dairy,0.65,160
-210,Italian eggplants,Pantry ingredient,0.60,200
+207,calabaza pumpkin,Produce,0.60,200
+208,ají dulce pepper,Produce,1.00,280
+209,coconut milk,Pantry ingredient,0.65,160
+210,Italian eggplants,Produce,0.60,200
 211,canola oil,Pantry ingredient,0.65,884
 212,tomato,Produce,0.40,45
-213,coarse salt,Pantry ingredient,0.05,0
-214,black pepper to taste,Pantry ingredient,1.00,280
-215,Roti,Grain or bread,0.35,300
-216,squeezed lime juice,Produce,0.40,45
-217,Green Seasoning,Pantry ingredient,0.60,200
-218,Scotch bonnet pepper,Pantry ingredient,1.00,280
-219,Trinidad Curry Powder,Pantry ingredient,0.60,200
-220,chicken stock,Meat or poultry,1.75,220
-221,cardamom pods,Pantry ingredient,0.60,200
-222,coriander seeds,Pantry ingredient,1.00,280
-223,mustard seeds,Pantry ingredient,0.60,200
-224,fenugreek seeds,Pantry ingredient,0.60,200
-225,curry leaves,Pantry ingredient,0.60,200
-226,black peppercorns,Pantry ingredient,1.00,280
-227,cloves,Pantry ingredient,1.00,280
-228,plus 1 Tbsp. ground turmeric,Pantry ingredient,1.00,280
-229,red bell pepper,Pantry ingredient,1.00,280
-230,green bell pepper,Pantry ingredient,1.00,280
-231,whole tomatoes,Produce,0.40,45
-232,bay leaf,Pantry ingredient,0.60,200
-233,Accompaniment: 1 cup uncooked rice,Grain or bread,0.35,300
-234,prepared according to package instructions but without butter,Dairy,0.85,717
-235,chives,Pantry ingredient,0.60,200
-236,shado beni,Pantry ingredient,0.60,200
-237,oregano,Pantry ingredient,0.60,200
-238,dry,Pantry ingredient,0.60,200
-239,long-grain rice,Grain or bread,0.35,300
-240,scallions,Pantry ingredient,0.60,200
-241,cubed fresh calabaza,Pantry ingredient,0.60,200
-242,ketchup,Pantry ingredient,0.60,200
-243,Yukon Gold potatoes,Produce,0.40,45
-244,plus 2 teaspoons kosher salt,Pantry ingredient,0.05,0
-245,thyme sprigs,Produce,0.40,45
-246,plus 2 tablespoons unsalted butter,Dairy,0.85,717
-247,A potato ricer,Produce,0.35,300
-248,London Dry gin,Pantry ingredient,0.60,200
-249,Cynar,Pantry ingredient,0.60,200
-250,Fino sherry,Pantry ingredient,0.60,200
-251,Orange twist,Produce,0.40,45
-252,to garnish,Pantry ingredient,0.60,200
-253,graham cracker crumbs,Meat or poultry,1.75,220
-254,firmly packed light brown sugar,Pantry ingredient,0.35,380
-255,Creole Cream Cheese,Dairy,1.45,350
-256,vanilla bean paste,Pantry ingredient,0.60,200
-257,Ingredient Info: You can substitute 1 cup sour cream mixed with 1/4 cup buttermilk for the 1⅓ cup...,Dairy,0.85,717
-258,peeled,Pantry ingredient,0.60,200
-259,lemon zest,Produce,0.40,45
-260,vanilla extract,Pantry ingredient,0.60,200
-261,skim milk,Dairy,0.65,160
-262,buttermilk,Dairy,0.85,717
-263,rennet tablet,Pantry ingredient,0.60,200
-264,nonfat dry milk powder,Dairy,0.65,160
-265,baking powder,Pantry ingredient,0.60,200
-266,vegetable shortening,Pantry ingredient,0.60,200
-267,or vegan butter,Dairy,0.85,717
-268,room temperature,Pantry ingredient,0.60,200
-269,cayenne,Pantry ingredient,0.60,200
-270,Garnishes: paprika and chopped fresh chives,Pantry ingredient,1.00,280
-271,Pastry bag fitted with 1/2-inch star tip,Pantry ingredient,0.60,200
-272,green,Pantry ingredient,0.60,200
-273,Indian,Pantry ingredient,0.60,200
-274,coconut vinegar,Pantry ingredient,0.60,200
-275,black mustard seeds,Pantry ingredient,0.60,200
-276,Fried Onions for garnish,Produce,0.40,45
-277,Basmati Rice to serve,Grain or bread,0.35,300
-278,piloncillo,Pantry ingredient,0.60,200
-279,canela,Pantry ingredient,0.60,200
-280,allspice berries,Pantry ingredient,1.00,280
-281,wide strips orange zest,Produce,0.40,45
-282,cold-brew coffee,Pantry ingredient,0.60,200
-283,Unsweetened coconut milk,Dairy,0.65,160
-284,pumpkin purée,Pantry ingredient,0.60,200
-285,nutmeg,Pantry ingredient,1.00,280
-286,apple cider,Produce,0.40,45
-287,Powdered sugar,Pantry ingredient,0.35,380
-288,chicken legs,Meat or poultry,1.75,220
-289,fennel bulbs,Pantry ingredient,0.60,200
-290,Red Flame,Pantry ingredient,0.60,200
-291,Calabrian chile paste,Pantry ingredient,0.60,200
-292,sharp Cheddar,Pantry ingredient,0.60,200
-293,dry bread crumbs,Grain or bread,0.35,300
-294,salmon fillet,Seafood,2.25,150
-295,Greek yogurt,Dairy,0.65,160
-296,garlic granules,Produce,0.40,45
-297,heaped tablespoon rose harissa,Pantry ingredient,0.60,200
-298,paprika,Pantry ingredient,1.00,280
-299,zest of 1 unwaxed lime and a good squeeze of juice,Produce,0.40,45
-300,Generous amount of Maldon sea salt flakes and freshly ground black pepper,Pantry ingredient,0.05,0
-301,Tortilla wraps,Pantry ingredient,0.60,200
-302,tomatoes,Produce,0.40,45
-303,warm water,Pantry ingredient,0.10,10
-304,instant yeast,Pantry ingredient,0.60,200
-305,bread flour,Grain or bread,0.35,300
-306,Morton kosher salt,Pantry ingredient,0.05,0
-307,white vinegar,Pantry ingredient,0.60,200
-308,One 2-pound boneless pork butt,Meat or poultry,1.75,220
-309,beef,Meat or poultry,1.75,220
-310,celery stalks,Produce,0.40,45
-311,head of green cabbage,Produce,0.40,45
-312,Idaho potatoes,Produce,0.40,45
-313,One 15-ounce can lima beans,Pantry ingredient,0.60,200
-314,red snapper fillets,Seafood,2.25,150
-315,okra salt,Pantry ingredient,0.05,0
-316,Alligator pepper,Pantry ingredient,1.00,280
-317,cubeb pepper,Pantry ingredient,1.00,280
-318,bird chiles,Pantry ingredient,0.60,200
-319,puna,Pantry ingredient,0.60,200
-320,coconut sugar,Pantry ingredient,0.35,380
-321,chile powder,Pantry ingredient,0.60,200
-322,Drunk Apricot Shito,Pantry ingredient,0.60,200
-323,A spice mill,Pantry ingredient,1.00,280
-324,apricots,Pantry ingredient,0.60,200
-325,dark rum,Pantry ingredient,0.60,200
-326,plus 1 tsp. coconut sugar,Pantry ingredient,0.35,380
-327,grains of selim pods,Pantry ingredient,0.60,200
-328,peanut oil,Nuts or seeds,0.65,884
-329,prawn,Seafood,2.25,150
-330,tomato purée,Produce,0.40,45
-331,Scotch bonnet,Pantry ingredient,0.60,200
+215,roti,Grain or bread,0.35,300
+217,green seasoning,Pantry ingredient,0.60,200
+218,Scotch bonnet pepper,Produce,1.00,280
+219,Trinidad curry powder,Pantry ingredient,0.60,200
+220,chicken stock,Pantry ingredient,1.75,220
+221,Greek-style yogurt,Dairy,1.50,580

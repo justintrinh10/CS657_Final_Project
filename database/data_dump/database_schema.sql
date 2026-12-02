@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict fMSe938yjk2wcofajOuRcQ4hNZehKt7IAQnuQGjXjaQqJHV5VP7aeubBm6dAfct
+\restrict r2ri9PonBXHSe3SfSJvBxWJWGlJs7YqF7r4H7Nzo5ZTojt472hRFycJIfrgHExe
 
 -- Dumped from database version 18.7 (Homebrew)
 -- Dumped by pg_dump version 18.7 (Homebrew)
@@ -449,5 +449,5 @@ ALTER TABLE ONLY public.wishlist
 -- PostgreSQL database dump complete
 --
 
-\unrestrict fMSe938yjk2wcofajOuRcQ4hNZehKt7IAQnuQGjXjaQqJHV5VP7aeubBm6dAfct
+\unrestrict r2ri9PonBXHSe3SfSJvBxWJWGlJs7YqF7r4H7Nzo5ZTojt472hRFycJIfrgHExe
 

@@ -15,16 +15,16 @@ SELECT setval(pg_get_serial_sequence('dietary_restrictions', 'dietary_id'), COAL
 
 -- Sample users are fictional; each password_hash is a bcrypt hash for demo data.
 INSERT INTO users (user_id, name, email, username, password_hash) OVERRIDING SYSTEM VALUE VALUES
-    (1, 'Alice Nguyen', 'alice.nguyen@example.test', 'alice_nguyen', '1234'),
-    (2, 'Mateo Rivera', 'mateo.rivera@example.test', 'mateo_rivera', '1234'),
-    (3, 'Priya Shah', 'priya.shah@example.test', 'priya_shah', '1234'),
-    (4, 'Daniel Kim', 'daniel.kim@example.test', 'daniel_kim', '1234'),
-    (5, 'Sofia Martinez', 'sofia.martinez@example.test', 'sofia_martinez', '1234'),
-    (6, 'Jordan Brooks', 'jordan.brooks@example.test', 'jordan_brooks', '1234'),
-    (7, 'Amina Hassan', 'amina.hassan@example.test', 'amina_hassan', '1234'),
-    (8, 'Ethan Chen', 'ethan.chen@example.test', 'ethan_chen', '1234'),
-    (9, 'Olivia Patel', 'olivia.patel@example.test', 'olivia_patel', '1234'),
-    (10, 'Noah Thompson', 'noah.thompson@example.test', 'noah_thompson', '1234');
+    (1, 'Alice', 'alice@example.test', 'alice', '1234'),
+    (2, 'Mateo', 'mateo@example.test', 'mateo', '1234'),
+    (3, 'Priya', 'priya@example.test', 'priya', '1234'),
+    (4, 'Daniel', 'daniel@example.test', 'daniel', '1234'),
+    (5, 'Sofia', 'sofia@example.test', 'sofia', '1234'),
+    (6, 'Jordan', 'jordan@example.test', 'jordan', '1234'),
+    (7, 'Amina', 'amina@example.test', 'amina', '1234'),
+    (8, 'Ethan', 'ethan@example.test', 'ethan', '1234'),
+    (9, 'Olivia', 'olivia@example.test', 'olivia', '1234'),
+    (10, 'Noah', 'noah@example.test', 'noah', '1234');
 
 INSERT INTO wishlist (wishlist_id, user_id) OVERRIDING SYSTEM VALUE VALUES
     (1, 1), (2, 2), (3, 3), (4, 4), (5, 5),
@@ -32,15 +32,15 @@ INSERT INTO wishlist (wishlist_id, user_id) OVERRIDING SYSTEM VALUE VALUES
 
 INSERT INTO wishlist_entry (wishlist_id, recipe_id, quantity) VALUES
     (1, 1, 1), (1, 2, 1), (1, 13, 1), (1, 14, 1), (1, 15, 1),
-    (2, 5, 1), (2, 6, 1), (2, 7, 1), (2, 8, 1), (2, 36, 1),
-    (3, 9, 1), (3, 10, 1), (3, 23, 1), (3, 24, 1), (3, 41, 1),
-    (4, 3, 1), (4, 27, 1), (4, 30, 1), (4, 35, 1), (4, 45, 1),
-    (5, 16, 1), (5, 17, 1), (5, 18, 1), (5, 28, 1), (5, 32, 1),
-    (6, 4, 1), (6, 12, 1), (6, 19, 1), (6, 37, 1), (6, 44, 1),
-    (7, 20, 1), (7, 21, 1), (7, 22, 1), (7, 29, 1), (7, 33, 1),
-    (8, 25, 1), (8, 26, 1), (8, 34, 1), (8, 39, 1), (8, 42, 1),
-    (9, 40, 1), (9, 43, 1), (9, 46, 1), (9, 48, 1), (9, 49, 1),
-    (10, 11, 1), (10, 31, 1), (10, 38, 1), (10, 47, 1), (10, 50, 1);
+    (2, 5, 1), (2, 6, 1), (2, 7, 1), (2, 8, 1), (2, 9, 1),
+    (3, 9, 1), (3, 10, 1), (3, 11, 1), (3, 12, 1), (3, 13, 1),
+    (4, 3, 1), (4, 4, 1), (4, 5, 1), (4, 6, 1), (4, 7, 1),
+    (5, 16, 1), (5, 17, 1), (5, 18, 1), (5, 19, 1), (5, 20, 1),
+    (6, 4, 1), (6, 12, 1), (6, 19, 1), (6, 5, 1), (6, 6, 1),
+    (7, 20, 1), (7, 1, 1), (7, 2, 1), (7, 3, 1), (7, 4, 1),
+    (8, 15, 1), (8, 16, 1), (8, 17, 1), (8, 18, 1), (8, 19, 1),
+    (9, 6, 1), (9, 7, 1), (9, 8, 1), (9, 9, 1), (9, 10, 1),
+    (10, 11, 1), (10, 12, 1), (10, 13, 1), (10, 14, 1), (10, 15, 1);
 
 INSERT INTO pantry (pantry_id, user_id) OVERRIDING SYSTEM VALUE VALUES
     (1, 1), (2, 2), (3, 3), (4, 4), (5, 5),

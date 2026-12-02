@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict kGMykjiLFKVooz6gGhAbfM4FZucdKicQ6h78089njrMBfsPw0VNd3uvjCl7d6bE
+\restrict WZ7JAIgNYZNfHVcKO78a1cA2Zxe7tICFQ8CDS0eIffwTgv45RjBRqNcmjAo8UzA
 
 -- Dumped from database version 18.7 (Homebrew)
 -- Dumped by pg_dump version 18.7 (Homebrew)
@@ -24,15 +24,15 @@ SET row_security = off;
 --
 
 COPY public.dietary_restrictions (dietary_id, name, description) FROM stdin;
-1	Gluten-free	Keyword-matched ingredients may contain gluten; heuristic only.
-2	Dairy-free	Keyword-matched ingredients may contain dairy; heuristic only.
-3	Egg-free	Keyword-matched ingredients may contain egg; heuristic only.
-4	Soy-free	Keyword-matched ingredients may contain soy; heuristic only.
-5	Peanut-free	Keyword-matched ingredients may contain peanuts; heuristic only.
-6	Tree-nut-free	Keyword-matched ingredients may contain tree nuts; heuristic only.
-7	Fish-free	Keyword-matched ingredients may contain fish; heuristic only.
-8	Shellfish-free	Keyword-matched ingredients may contain shellfish; heuristic only.
-9	Sesame-free	Keyword-matched ingredients may contain sesame; heuristic only.
+1	Contains Gluten	ingredients may contain gluten.
+2	Contains Dairy	ingredients may contain dairy.
+3	Contains Egg	ingredients may contain egg.
+4	Contains Soy	ingredients may contain soy.
+5	Contains Peanut	ingredients may contain peanuts.
+6	Contains Tree Nut	ingredients may contain tree nuts.
+7	Contains Fish	ingredients may contain fish.
+8	Contains Shellfish	ingredients may contain shellfish.
+9	Contains Sesame	ingredients may contain sesame.
 \.
 
 
@@ -54,85 +54,81 @@ COPY public.ingredient (ingredient_id, name, description, price, calories) FROM 
 11	apples	Produce	0.40	45
 12	olive oil	Pantry ingredient	0.65	884
 13	red onion	Produce	0.40	45
-14	apple cider vinegar	Produce	0.40	45
+14	apple cider vinegar	Pantry ingredient	0.40	45
 15	white miso	Pantry ingredient	0.60	200
 16	all-purpose flour	Grain or bread	0.35	300
 17	dry white wine	Pantry ingredient	0.60	200
-18	chicken broth	Meat or poultry	1.75	220
+18	chicken broth	Pantry ingredient	1.75	220
 19	pepper	Pantry ingredient	1.00	280
-20	egg whites	Pantry ingredient	0.60	200
+20	egg whites	Eggs	0.60	200
 21	potatoes	Produce	0.40	45
 22	thyme	Produce	0.40	45
 23	parsley	Produce	0.40	45
 24	evaporated milk	Dairy	0.65	160
 25	milk	Dairy	0.65	160
-26	garlic powder	Produce	0.40	45
-27	onion powder	Produce	0.40	45
+26	garlic powder	Pantry ingredient	0.40	45
+27	onion powder	Pantry ingredient	0.40	45
 28	smoked paprika	Pantry ingredient	1.00	280
-29	cheddar	Pantry ingredient	0.60	200
+29	cheddar	Dairy	0.60	200
 30	full-fat cream cheese	Dairy	1.45	350
 31	elbow macaroni	Grain or bread	0.35	300
-32	round Italian loaf	Pantry ingredient	0.60	200
-33	sweet Italian sausage	Produce	1.75	220
+32	round Italian loaf	Grain or bread	0.60	200
+33	sweet Italian sausage	Meat or poultry	1.75	220
 34	onions	Produce	0.40	45
 35	celery	Produce	0.40	45
 36	garlic cloves	Produce	1.00	280
-37	eggs	Pantry ingredient	0.60	200
+37	eggs	Eggs	0.60	200
 38	heavy cream	Dairy	0.65	160
 39	turkey giblet stock	Meat or poultry	1.75	220
-40	Parmigiano-Reggiano	Pantry ingredient	0.60	200
+40	Parmigiano-Reggiano	Dairy	0.60	200
 41	dark brown sugar	Pantry ingredient	0.35	380
 42	hot water	Pantry ingredient	0.10	10
 43	bourbon	Pantry ingredient	0.60	200
 44	lemon juice	Produce	0.40	45
-45	apple butter	Produce	0.85	717
-46	orange twist and freshly grated	Produce	0.40	45
-47	chamomile tea bags	Meat or poultry	1.75	220
+45	apple butter	Pantry ingredient	0.85	717
+47	chamomile tea bags	Pantry ingredient	1.75	220
 48	reposado tequila	Pantry ingredient	0.60	200
 49	agave nectar	Pantry ingredient	0.60	200
 50	Grand Marnier	Pantry ingredient	0.60	200
 51	Amaro Averna	Pantry ingredient	0.60	200
-52	pat salted butter	Dairy	0.85	717
+52	salted butter	Dairy	0.85	717
 53	hot apple cider	Produce	0.40	45
 54	pink peppercorns	Pantry ingredient	1.00	280
-55	plus 2 lemon wheels	Produce	0.40	45
 56	granulated sugar	Pantry ingredient	0.35	380
 57	turmeric	Pantry ingredient	1.00	280
 58	Amontillado sherry	Pantry ingredient	0.60	200
-59	Turmeric Syrup	Pantry ingredient	0.35	380
-60	Dehydrated lemon wheel	Produce	0.40	45
+59	turmeric syrup	Pantry ingredient	0.35	380
+60	dehydrated lemon wheel	Produce	0.40	45
 61	assorted dals	Pantry ingredient	0.60	200
 62	white jasmine rice	Grain or bread	0.35	300
 63	pearl barley	Grain or bread	0.35	300
 64	bone-in lamb stew meat	Meat or poultry	1.75	220
 65	ginger	Produce	0.40	45
-66	shallots	Pantry ingredient	0.60	200
+66	shallots	Produce	0.60	200
 67	ghee	Dairy	0.85	717
-68	plus 1½ tsp. garam masala	Pantry ingredient	0.60	200
+68	garam masala	Pantry ingredient	0.60	200
 69	cayenne pepper	Pantry ingredient	1.00	280
-70	green Thai chiles	Pantry ingredient	0.60	200
-71	cilantro	Pantry ingredient	0.60	200
+70	green Thai chiles	Produce	0.60	200
+71	cilantro	Produce	0.60	200
 72	white onion	Produce	0.40	45
 73	limes	Produce	0.40	45
-74	cut into wedges	Pantry ingredient	0.60	200
 75	basic lentil soup	Pantry ingredient	0.60	200
 76	onion	Produce	0.40	45
 77	cumin	Pantry ingredient	1.00	280
 78	Aleppo pepper	Pantry ingredient	1.00	280
-79	tomato paste	Produce	0.40	45
+79	tomato paste	Pantry ingredient	0.40	45
 80	cumin seeds	Pantry ingredient	1.00	280
-81	salt and freshly ground black pepper	Pantry ingredient	0.05	0
-82	for finishing	Pantry ingredient	0.60	200
+81	salt and black pepper	Pantry ingredient	0.05	0
 83	chipotle in adobo sauce	Pantry ingredient	0.60	200
 84	garlic clove	Produce	1.00	280
 85	cornstarch	Pantry ingredient	0.60	200
-86	sharp	Pantry ingredient	0.60	200
+86	sharp cheddar	Dairy	0.60	200
 87	cream cheese	Dairy	1.45	350
 88	mayonnaise	Pantry ingredient	0.60	200
-89	jar diced pimento peppers	Pantry ingredient	1.00	280
-90	Chipotle Pepper Purée	Pantry ingredient	1.00	280
-91	bone-in	Pantry ingredient	0.60	200
-92	parsnips	Pantry ingredient	0.60	200
+89	diced pimento peppers	Pantry ingredient	1.00	280
+90	chipotle pepper purée	Pantry ingredient	1.00	280
+91	fully cooked spiral ham	Meat or poultry	0.60	200
+92	parsnips	Produce	0.60	200
 93	carrots	Produce	0.40	45
 94	maple syrup	Pantry ingredient	0.35	380
 95	unsweetened apple juice	Produce	0.40	45
@@ -144,234 +140,104 @@ COPY public.ingredient (ingredient_id, name, description, price, calories) FROM 
 101	boiling potatoes	Produce	0.65	884
 102	Granny Smith apples	Produce	0.40	45
 103	butternut squash	Produce	0.85	717
-104	reduced-sodium chicken stock	Meat or poultry	1.75	220
+104	reduced-sodium chicken stock	Pantry ingredient	1.75	220
 105	water	Pantry ingredient	0.10	10
-106	Sour cream	Dairy	0.65	160
+106	sour cream	Dairy	0.65	160
 107	anchovies	Seafood	2.25	150
 108	Dijon mustard	Pantry ingredient	0.60	200
 109	lemons	Produce	0.40	45
-110	Parmesan	Pantry ingredient	0.60	200
+110	parmesan	Dairy	0.60	200
 111	country-style bread	Grain or bread	0.35	300
-112	romaine hearts	Pantry ingredient	0.60	200
-113	leaves separated	Pantry ingredient	0.60	200
-114	torn	Pantry ingredient	0.60	200
-115	skinless	Pantry ingredient	0.60	200
-116	large	Pantry ingredient	0.60	200
-117	Zest and juice of 1 lemon	Produce	0.40	45
+112	romaine hearts	Produce	0.60	200
+115	boneless, skinless chicken thighs	Meat or poultry	0.60	200
+116	leeks	Produce	0.60	200
 118	long-grain white rice	Grain or bread	0.35	300
-119	low-sodium chicken broth	Meat or poultry	1.75	220
+119	low-sodium chicken broth	Pantry ingredient	1.75	220
 120	oil-packed anchovy fillet	Seafood	0.65	884
-121	drained capers	Pantry ingredient	0.60	200
-122	tender herb leaves	Pantry ingredient	0.60	200
+121	capers	Pantry ingredient	0.60	200
+122	tender herb leaves	Produce	0.60	200
 123	instant corn masa flour	Grain or bread	0.35	300
 124	lard	Pantry ingredient	0.60	200
-125	Diamond Crystal	Pantry ingredient	0.60	200
-126	guajillo	Pantry ingredient	0.60	200
+126	dried guajillo or New Mexico chiles	Pantry ingredient	0.60	200
 127	morita chiles	Pantry ingredient	0.60	200
 128	coriander	Pantry ingredient	1.00	280
 129	shrimp	Seafood	2.25	150
 130	agave syrup	Pantry ingredient	0.35	380
-131	avocado	Pantry ingredient	0.60	200
-132	cilantro leaves with tender stems	Pantry ingredient	0.60	200
-133	and lime wedges	Produce	0.40	45
+131	avocado	Produce	0.60	200
+132	cilantro leaves with tender stems	Produce	0.60	200
+133	lime wedges	Produce	0.40	45
 134	vegetable oil	Pantry ingredient	0.65	884
-135	corn tortillas	Pantry ingredient	0.60	200
-136	chorizo	Pantry ingredient	0.60	200
+135	corn tortillas	Grain or bread	0.60	200
+136	chorizo	Meat or poultry	0.60	200
 137	black beans	Pantry ingredient	0.60	200
-138	queso fresco	Pantry ingredient	0.60	200
-139	Cilantro leaves with tender stems and sliced avocado	Pantry ingredient	0.60	200
+138	queso fresco	Dairy	0.60	200
 140	virgin coconut oil	Pantry ingredient	0.65	884
-141	plátanos manzanos	Pantry ingredient	0.60	200
+141	plátanos manzanos	Produce	0.60	200
 142	unsweetened coconut milk yogurt	Dairy	0.65	160
 143	mangoes	Produce	0.40	45
-144	nuts	Pantry ingredient	0.60	200
+144	toasted nuts	Nuts or seeds	0.60	200
 145	seeds	Pantry ingredient	0.60	200
-146	and/or unsweetened shredded coconut	Pantry ingredient	0.60	200
-147	skin-on	Pantry ingredient	0.60	200
-148	small	Pantry ingredient	0.60	200
-149	grated	Pantry ingredient	0.60	200
+146	unsweetened shredded coconut	Pantry ingredient	0.60	200
+147	bone-in, skin-on chicken thighs and drumsticks	Meat or poultry	0.60	200
+149	nutmeg	Pantry ingredient	0.60	200
 150	sage leaves	Produce	0.40	45
 151	lemon	Produce	0.40	45
-152	Strips of zest from 1 medium orange	Produce	0.40	45
+152	orange zest	Produce	0.40	45
 153	lime juice	Produce	0.40	45
-154	champagne vinegar	Meat or poultry	1.75	220
+154	champagne vinegar	Pantry ingredient	1.75	220
 155	sugar	Pantry ingredient	0.35	380
-156	plus ¾ teaspoon kosher salt	Pantry ingredient	0.05	0
-157	Thai chile	Pantry ingredient	0.60	200
+156	additional kosher salt	Pantry ingredient	0.05	0
+157	Thai chile	Produce	0.60	200
 158	beets	Produce	0.40	45
 159	white wine vinegar	Pantry ingredient	0.60	200
 160	cashews	Nuts or seeds	1.50	580
 161	sunchokes	Produce	0.40	45
 162	orange	Produce	0.40	45
-163	Pickled Orange-Ginger Puree	Produce	0.40	45
-164	tarragon	Pantry ingredient	0.60	200
-165	dill fronds	Pantry ingredient	0.60	200
-166	Sunchoke Chips	Produce	0.40	45
-167	pepitas	Grain or bread	0.35	300
+163	pickled orange-ginger puree	Produce	0.40	45
+164	tarragon	Produce	0.60	200
+165	dill fronds	Produce	0.60	200
+166	sunchoke chips	Produce	0.40	45
+167	pepitas	Nuts or seeds	0.35	300
 168	kale	Produce	0.40	45
-169	garlic	Produce	0.40	45
 170	chickpeas	Pantry ingredient	0.60	200
-171	coriander leaves	Pantry ingredient	1.00	280
-172	Sea salt and cracked black pepper	Pantry ingredient	0.05	0
-173	firmly packed grated pumpkin	Pantry ingredient	0.60	200
-174	Greek-style yogurt and hulled tahini	Dairy	1.50	580
+173	pumpkin	Produce	0.60	200
 175	honey	Pantry ingredient	0.35	380
-176	red chiles	Pantry ingredient	0.60	200
-177	pure maple syrup	Pantry ingredient	0.35	380
-178	chile flakes	Pantry ingredient	0.60	200
+176	red chiles	Produce	0.60	200
 179	almonds	Nuts or seeds	1.50	580
 180	cooked quinoa	Grain or bread	0.35	300
-181	torn mint leaves	Pantry ingredient	0.60	200
-182	wild rocket leaves	Pantry ingredient	0.60	200
-183	hulled tahini	Nuts or seeds	1.50	580
-184	Sea salt flakes	Pantry ingredient	0.05	0
-185	paneer	Pantry ingredient	0.60	200
+181	mint leaves	Produce	0.60	200
+182	wild rocket (arugula)	Produce	0.60	200
+183	tahini	Nuts or seeds	1.50	580
+184	sea salt flakes	Pantry ingredient	0.05	0
+185	paneer	Dairy	0.60	200
 186	confectioners’ sugar	Pantry ingredient	0.35	380
 187	cardamom	Pantry ingredient	0.60	200
 188	semolina	Grain or bread	0.35	300
 189	golden raisins	Pantry ingredient	0.60	200
-190	whipped cream	Dairy	0.65	160
-191	for serving	Pantry ingredient	0.60	200
-192	Juice of 2 lemons	Produce	0.40	45
+190	whipped cream or sliced almonds	Dairy or nuts	0.65	160
 193	diced tomatoes	Produce	0.40	45
 194	spinach	Produce	0.40	45
-195	turkey	Meat or poultry	1.75	220
-196	R-Rated Onions	Produce	0.40	45
+195	ground turkey	Meat or poultry	1.75	220
+196	R-Rated onions	Produce	0.40	45
 197	red wine vinegar	Pantry ingredient	0.60	200
-198	eggs Parmigiano Reggiano	Pantry ingredient	0.60	200
-199	olive	Pantry ingredient	0.60	200
-200	regular soy sauce	Pantry ingredient	0.60	200
+200	soy sauce or tamari	Pantry ingredient	0.60	200
 201	kabocha squash	Produce	0.40	45
 202	low-sodium vegetable broth	Pantry ingredient	0.10	10
 203	broccolini	Produce	0.40	45
 204	wavy ramen noodles	Grain or bread	0.35	300
-205	Handful of cilantro leaves with tender stems	Pantry ingredient	0.60	200
 206	coconut oil	Pantry ingredient	0.65	884
-207	calabaza pumpkin	Pantry ingredient	0.60	200
-208	ají dulce pepper	Pantry ingredient	1.00	280
-209	coconut milk	Dairy	0.65	160
-210	Italian eggplants	Pantry ingredient	0.60	200
+207	calabaza pumpkin	Produce	0.60	200
+208	ají dulce pepper	Produce	1.00	280
+209	coconut milk	Pantry ingredient	0.65	160
+210	Italian eggplants	Produce	0.60	200
 211	canola oil	Pantry ingredient	0.65	884
 212	tomato	Produce	0.40	45
-213	coarse salt	Pantry ingredient	0.05	0
-214	black pepper to taste	Pantry ingredient	1.00	280
-215	Roti	Grain or bread	0.35	300
-216	squeezed lime juice	Produce	0.40	45
-217	Green Seasoning	Pantry ingredient	0.60	200
-218	Scotch bonnet pepper	Pantry ingredient	1.00	280
-219	Trinidad Curry Powder	Pantry ingredient	0.60	200
-220	chicken stock	Meat or poultry	1.75	220
-221	cardamom pods	Pantry ingredient	0.60	200
-222	coriander seeds	Pantry ingredient	1.00	280
-223	mustard seeds	Pantry ingredient	0.60	200
-224	fenugreek seeds	Pantry ingredient	0.60	200
-225	curry leaves	Pantry ingredient	0.60	200
-226	black peppercorns	Pantry ingredient	1.00	280
-227	cloves	Pantry ingredient	1.00	280
-228	plus 1 Tbsp. ground turmeric	Pantry ingredient	1.00	280
-229	red bell pepper	Pantry ingredient	1.00	280
-230	green bell pepper	Pantry ingredient	1.00	280
-231	whole tomatoes	Produce	0.40	45
-232	bay leaf	Pantry ingredient	0.60	200
-233	Accompaniment: 1 cup uncooked rice	Grain or bread	0.35	300
-234	prepared according to package instructions but without butter	Dairy	0.85	717
-235	chives	Pantry ingredient	0.60	200
-236	shado beni	Pantry ingredient	0.60	200
-237	oregano	Pantry ingredient	0.60	200
-238	dry	Pantry ingredient	0.60	200
-239	long-grain rice	Grain or bread	0.35	300
-240	scallions	Pantry ingredient	0.60	200
-241	cubed fresh calabaza	Pantry ingredient	0.60	200
-242	ketchup	Pantry ingredient	0.60	200
-243	Yukon Gold potatoes	Produce	0.40	45
-244	plus 2 teaspoons kosher salt	Pantry ingredient	0.05	0
-245	thyme sprigs	Produce	0.40	45
-246	plus 2 tablespoons unsalted butter	Dairy	0.85	717
-247	A potato ricer	Produce	0.35	300
-248	London Dry gin	Pantry ingredient	0.60	200
-249	Cynar	Pantry ingredient	0.60	200
-250	Fino sherry	Pantry ingredient	0.60	200
-251	Orange twist	Produce	0.40	45
-252	to garnish	Pantry ingredient	0.60	200
-253	graham cracker crumbs	Meat or poultry	1.75	220
-254	firmly packed light brown sugar	Pantry ingredient	0.35	380
-255	Creole Cream Cheese	Dairy	1.45	350
-256	vanilla bean paste	Pantry ingredient	0.60	200
-257	Ingredient Info: You can substitute 1 cup sour cream mixed with 1/4 cup buttermilk for the 1⅓ cup...	Dairy	0.85	717
-258	peeled	Pantry ingredient	0.60	200
-259	lemon zest	Produce	0.40	45
-260	vanilla extract	Pantry ingredient	0.60	200
-261	skim milk	Dairy	0.65	160
-262	buttermilk	Dairy	0.85	717
-263	rennet tablet	Pantry ingredient	0.60	200
-264	nonfat dry milk powder	Dairy	0.65	160
-265	baking powder	Pantry ingredient	0.60	200
-266	vegetable shortening	Pantry ingredient	0.60	200
-267	or vegan butter	Dairy	0.85	717
-268	room temperature	Pantry ingredient	0.60	200
-269	cayenne	Pantry ingredient	0.60	200
-270	Garnishes: paprika and chopped fresh chives	Pantry ingredient	1.00	280
-271	Pastry bag fitted with 1/2-inch star tip	Pantry ingredient	0.60	200
-272	green	Pantry ingredient	0.60	200
-273	Indian	Pantry ingredient	0.60	200
-274	coconut vinegar	Pantry ingredient	0.60	200
-275	black mustard seeds	Pantry ingredient	0.60	200
-276	Fried Onions for garnish	Produce	0.40	45
-277	Basmati Rice to serve	Grain or bread	0.35	300
-278	piloncillo	Pantry ingredient	0.60	200
-279	canela	Pantry ingredient	0.60	200
-280	allspice berries	Pantry ingredient	1.00	280
-281	wide strips orange zest	Produce	0.40	45
-282	cold-brew coffee	Pantry ingredient	0.60	200
-283	Unsweetened coconut milk	Dairy	0.65	160
-284	pumpkin purée	Pantry ingredient	0.60	200
-285	nutmeg	Pantry ingredient	1.00	280
-286	apple cider	Produce	0.40	45
-287	Powdered sugar	Pantry ingredient	0.35	380
-288	chicken legs	Meat or poultry	1.75	220
-289	fennel bulbs	Pantry ingredient	0.60	200
-290	Red Flame	Pantry ingredient	0.60	200
-291	Calabrian chile paste	Pantry ingredient	0.60	200
-292	sharp Cheddar	Pantry ingredient	0.60	200
-293	dry bread crumbs	Grain or bread	0.35	300
-294	salmon fillet	Seafood	2.25	150
-295	Greek yogurt	Dairy	0.65	160
-296	garlic granules	Produce	0.40	45
-297	heaped tablespoon rose harissa	Pantry ingredient	0.60	200
-298	paprika	Pantry ingredient	1.00	280
-299	zest of 1 unwaxed lime and a good squeeze of juice	Produce	0.40	45
-300	Generous amount of Maldon sea salt flakes and freshly ground black pepper	Pantry ingredient	0.05	0
-301	Tortilla wraps	Pantry ingredient	0.60	200
-302	tomatoes	Produce	0.40	45
-303	warm water	Pantry ingredient	0.10	10
-304	instant yeast	Pantry ingredient	0.60	200
-305	bread flour	Grain or bread	0.35	300
-306	Morton kosher salt	Pantry ingredient	0.05	0
-307	white vinegar	Pantry ingredient	0.60	200
-308	One 2-pound boneless pork butt	Meat or poultry	1.75	220
-309	beef	Meat or poultry	1.75	220
-310	celery stalks	Produce	0.40	45
-311	head of green cabbage	Produce	0.40	45
-312	Idaho potatoes	Produce	0.40	45
-313	One 15-ounce can lima beans	Pantry ingredient	0.60	200
-314	red snapper fillets	Seafood	2.25	150
-315	okra salt	Pantry ingredient	0.05	0
-316	Alligator pepper	Pantry ingredient	1.00	280
-317	cubeb pepper	Pantry ingredient	1.00	280
-318	bird chiles	Pantry ingredient	0.60	200
-319	puna	Pantry ingredient	0.60	200
-320	coconut sugar	Pantry ingredient	0.35	380
-321	chile powder	Pantry ingredient	0.60	200
-322	Drunk Apricot Shito	Pantry ingredient	0.60	200
-323	A spice mill	Pantry ingredient	1.00	280
-324	apricots	Pantry ingredient	0.60	200
-325	dark rum	Pantry ingredient	0.60	200
-326	plus 1 tsp. coconut sugar	Pantry ingredient	0.35	380
-327	grains of selim pods	Pantry ingredient	0.60	200
-328	peanut oil	Nuts or seeds	0.65	884
-329	prawn	Seafood	2.25	150
-330	tomato purée	Produce	0.40	45
-331	Scotch bonnet	Pantry ingredient	0.60	200
+215	roti	Grain or bread	0.35	300
+217	green seasoning	Pantry ingredient	0.60	200
+218	Scotch bonnet pepper	Produce	1.00	280
+219	Trinidad curry powder	Pantry ingredient	0.60	200
+220	chicken stock	Pantry ingredient	1.75	220
+221	Greek-style yogurt	Dairy	1.50	580
 \.
 
 
@@ -409,31 +275,14 @@ COPY public.ingredient_dietary_restrictions (ingredient_id, dietary_id) FROM std
 138	2
 142	2
 160	6
-174	2
-174	9
 179	6
 183	9
 188	1
 190	2
 190	6
-198	2
-198	3
 200	4
 204	1
-246	2
-253	1
-255	2
-257	2
-261	2
-262	2
-264	2
-292	2
-293	1
-294	7
-295	2
-305	1
-328	5
-329	8
+221	2
 \.
 
 
@@ -442,16 +291,16 @@ COPY public.ingredient_dietary_restrictions (ingredient_id, dietary_id) FROM std
 --
 
 COPY public.users (user_id, name, email, username, password_hash, created_at) FROM stdin;
-1	Alice Nguyen	alice.nguyen@example.test	alice_nguyen	$2b$12$QE6VJDglmJk.rf2pAtx28uDRD5370X34OpJM9R1ymZKNgQfnxJys6	2026-11-30 18:51:14.983153-08
-2	Mateo Rivera	mateo.rivera@example.test	mateo_rivera	$2b$12$L5.rKQhF42F8kejzClfpC.2oihTqCxylm54/ltx9.3QcxpOxGBjHm	2026-11-30 18:51:14.983153-08
-3	Priya Shah	priya.shah@example.test	priya_shah	$2b$12$95HRwGX3wZaUtnmzqLyySu.BKstt6jU4YWvhkliA25EXOVZPd8Uty	2026-11-30 18:51:14.983153-08
-4	Daniel Kim	daniel.kim@example.test	daniel_kim	$2b$12$Vf.F6gIuOlQvWApokVdpveHMFw8nJK2THJ3PWombUEGodtYdB91C6	2026-11-30 18:51:14.983153-08
-5	Sofia Martinez	sofia.martinez@example.test	sofia_martinez	$2b$12$tUNJgbBM/4ARYnQNe6EpM.nKwMURLKakhpgpSW3DvYf72nAJVllqW	2026-11-30 18:51:14.983153-08
-6	Jordan Brooks	jordan.brooks@example.test	jordan_brooks	$2b$12$e.nwtJbatwUYvtIkN/aTJuUgisj/Gpir2DfIDPggwDer8NEgVScGC	2026-11-30 18:51:14.983153-08
-7	Amina Hassan	amina.hassan@example.test	amina_hassan	$2b$12$mvSqEQ9RZUaSpHH0xj4my.IqVtohWz0NuHRjTXQOi8Ms9eFa6XngC	2026-11-30 18:51:14.983153-08
-8	Ethan Chen	ethan.chen@example.test	ethan_chen	$2b$12$9miSlW5m.tNAuxuA2R0n0uL8nWJGT9sACSk49qlKCmIUKrrNUbvDe	2026-11-30 18:51:14.983153-08
-9	Olivia Patel	olivia.patel@example.test	olivia_patel	$2b$12$6Qjkkhnrvs53hmLkT8JCM..oA0yHw0hq01bSYaGdM0Pwr2sYCruc.	2026-11-30 18:51:14.983153-08
-10	Noah Thompson	noah.thompson@example.test	noah_thompson	$2b$12$qO8rtgIOTWGM.Ugp9BilpuYtxy3hoJeVgdfMJkaMQoNPj0wzBNOdW	2026-11-30 18:51:14.983153-08
+1	Alice	alice@example.test	alice	1234	2026-12-01 22:30:50.344575-08
+2	Mateo	mateo@example.test	mateo	1234	2026-12-01 22:30:50.344575-08
+3	Priya	priya@example.test	priya	1234	2026-12-01 22:30:50.344575-08
+4	Daniel	daniel@example.test	daniel	1234	2026-12-01 22:30:50.344575-08
+5	Sofia	sofia@example.test	sofia	1234	2026-12-01 22:30:50.344575-08
+6	Jordan	jordan@example.test	jordan	1234	2026-12-01 22:30:50.344575-08
+7	Amina	amina@example.test	amina	1234	2026-12-01 22:30:50.344575-08
+8	Ethan	ethan@example.test	ethan	1234	2026-12-01 22:30:50.344575-08
+9	Olivia	olivia@example.test	olivia	1234	2026-12-01 22:30:50.344575-08
+10	Noah	noah@example.test	noah	1234	2026-12-01 22:30:50.344575-08
 \.
 
 
@@ -566,26 +415,6 @@ COPY public.recipe (recipe_id, name, description, procedure_steps, total_time, s
 28	Spicy Coconut Pumpkin Soup	A american recipe featuring Spicy Coconut Pumpkin Soup.	Heat the coconut oil in a large saucepan over medium heat. Add the pumpkin, stir well, and cook, covered, for 15 minutes.\nAdd the onion, garlic, and ají dulce and stir well. Sauté until the onion becomes translucent, 3 to 5 minutes, then add the brown sugar and cumin. Mix well. Cook until the sugar melts, 2 to 3 minutes.\nStir in the coconut milk and broth. Bring to a simmer and cook, uncovered, until the pumpkin is very soft, about 15 minutes.\nUsing an immersion blender, blend the soup into a smooth purée. Alternatively, remove the solids with a slotted spoon and place in a blender or food processor. Purée until smooth and return to the pan.\nBring back to a simmer and cook gently for 5 minutes so the flavors combine. Season with salt and black pepper to taste. Serve hot, garnished with the cilantro.	01:00:00	4	American	Medium
 29	Baigan Chokha	A indian recipe featuring Baigan Chokha.	Prepare a hot grill or preheat the broiler.\nWith a fork, pierce the eggplants all over, and place on the grill or under the broiler. Grill or broil until completely charred and soft, about 20 minutes, turning frequently (the eggplants will brown and blister quickly). Remove and allow to cool.\nOnce cool, cut open the eggplants and scrape out the flesh. The flesh should be soft to the touch and pulpy, and should easily come away from the skin. Set aside.\nHeat the canola oil in a frying pan. Add the onion and sauté until translucent. Add the garlic and fry until the garlic turns a dark golden brown, then add the tomato and fry for 1 to 2 minutes.\nStir in the mashed eggplant and cook for about 2 minutes. Season with salt and black pepper to taste. Garnish with the cilantro and serve with roti.	00:55:00	4	Indian	Medium
 30	Dad’s Curried Chicken	A american recipe featuring Dad’s Curried Chicken.	Place the chicken pieces in a bowl and toss with the lime juice. Drain, rinse the chicken with cold water, and drain again. Remove the chicken from the bowl and pat dry with paper towels.\nPlace the chicken in another bowl with the Green Seasoning, salt, chili pepper, and garlic. Toss well to coat and refrigerate for at least 30 minutes but ideally overnight.\nCombine the curry powder with just enough water to form a thick paste. Heat the oil in a heavy-bottomed pot. Add the curry paste and onion. Cook, stirring constantly, for 1 to 2 minutes over medium-low heat—do not allow the curry to scorch. Add the chicken pieces and stir well to coat. Add the stock or water, cover, and simmer for 30 to 40 minutes, or until the chicken is tender.\nRemove the lid and simmer for 5 minutes more over medium-high heat, until the sauce reduces by one-third. Serve with roti or white rice.	01:00:00	4	American	Medium
-31	Trinidad Curry Powder	A trinidadian recipe featuring Trinidad Curry Powder.	Break open the cardamom pods, remove the seeds, and discard the pods.\nPlace the cardamom seeds, coriander, seeds, cumin seeds, mustard seeds, fenugreek seeds, and curry leaves in a heavy frying pan and toast, swirling for about 5 minutes, until the spices begin to release their aromas.\nPlace the toasted spices in a food processor or spice grinder and add the peppercorns and cloves. Grind the mixture to a find powder. Stir in the turmeric.\nStore in an airtight container. If stored properly, curry powder will keep for at least two months.	00:45:00	8	Trinidadian	Easy
-32	Shrimp Creole	A creole recipe featuring Shrimp Creole.	In a large heavy kettle cook garlic, onions, celery, and bell peppers in oil over moderately low heat, stirring occasionally, until softened. Add all remaining ingredients except shrimp and simmer, uncovered, 30 minutes, or until thickened. Stir in shrimp and cook, covered, over moderately high heat, stirring occasionally, until shrimp are cooked through, about 5 minutes.\nServe shrimp and sauce over coked rice.	00:50:00	4	Creole	Medium
-33	Green Seasoning	A american recipe featuring Green Seasoning.	Process all the ingredients in a food processor until the mixture forms a thick paste. (Alternatively, process in a blender with 2 Tbsp. vinegar.)\nUse immediately, or store in a tightly sealed glass jar in the refrigerator for up to 1 week.	00:30:00	8	American	Easy
-34	Chicken Pelau	A trinidadian recipe featuring Chicken Pelau.	If using dried peas, soak them overnight in 3 cups of water. Drain. Bring 3 fresh cups of water to a boil in a saucepan and add the peas. Simmer for 15 minutes, or until cooked almost completely through. Drain and set aside. If using canned beans, drain, rinse with cold water, drain again, and set aside. Wash the rice by placing it in a colander or fine-mesh sieve and running cold water over it until the water runs clear, about 1 minute. Drain well and set aside.\nHeat the oil over medium heat in a Dutch oven or other heavy, deep pot. Add the sugar and swirl in the pot, stirring constantly; allow it to caramelize to a dark brown color. Add the chicken and stir well to coat. Add the onion and garlic and cook for 1 to 2 minutes, stirring constantly.\nStir in 2 cups of water, the coconut milk, bay leaf, Green Seasoning, parsley, thyme, carrots, and scallions. Season with salt. Reduce the heat to medium-low, cover, and simmer for 10 minutes.\nStir the rice, squash, peas, hot pepper, ketchup, and butter into the chicken. Cover and cook for 20 minutes, or until the peas and vegetables are tender. Remove lid and fluff the rice. The rice should be moist but not sticky. Remove bay leaf, thyme sprig, and hot pepper.\nNote: Pigeon peas are traditional in this dish, but pinto beans or black-eyes peas also work well because, like pigeon peas, they hold their shape well after cooking. Brown sugar is preferable for deeper flavor and color. Chicken is the most common meat in pelau, but cuts of stew beef or lamb work just as well. If using meat, up the cooking time before adding the rice to 40 minutes to allow the meat to get tender. In Tobago, pelau is often made with crab. West Indian pumpkin (also called calabaza) is ideal for this recipe, although the pie or "cheese" pumpkin common in the U.S., if in season, makes a very good substitute. Butternut squash will also work, although it will be slightly less sweet.	01:35:00	4	Trinidadian	Hard
-35	Our Favorite Creamy Mashed Potatoes	A american recipe featuring Our Favorite Creamy Mashed Potatoes.	Cover potatoes, garlic, and 1 Tbsp. salt with cold water in a large pot. Bring to a low boil, then reduce heat and simmer (do not boil) until potatoes are very tender when pierced with the tip of a paring knife but not falling apart, 20–25 minutes.\nMeanwhile, heat milk, thyme, and 3/4 cup butter in a small pot over medium, stirring, until butter is melted. Remove from heat; set aside.\nDrain potatoes and garlic; return to pot. Toss over low heat until moisture evaporates, 1–2 minutes. Using potato ricer or food mill, immediately press potatoes and garlic into a large bowl (do not let cool).\nDiscard thyme from milk mixture and gradually stir into potatoes, reserving about 1/2 cup if you plan to make in advance (see Do Ahead). Season with 2 tsp. salt and 3/4 tsp. pepper. Fold in sour cream and stir with a spoon until incorporated and very smooth (do not overmix or potatoes will become gummy). Taste and adjust seasonings. Serve topped with remaining 2 Tbsp. butter and more pepper.\nMashed potatoes can be made 2 hours ahead; cover and store at room temperature. Or chill, covered, up to 8 hours; reheat over medium with reserved 1/2 cup milk mixture.	03:00:00	8	American	Hard
-36	Remember the Alimony	A american recipe featuring Remember the Alimony.	Combine all the ingredients in a chilled rocks glass. Add one large ice cube and stir for 10 seconds. Garnish with an orange twist.	00:10:00	2	American	Easy
-37	Creole Cream Cheesecake With Caramel-Apple Topping	A creole recipe featuring Creole Cream Cheesecake With Caramel-Apple Topping.	Make the crust. Preheat the oven to 375°F. In a medium bowl, stir together the graham cracker crumbs, granulated sugar, brown sugar, salt, and butter to combine. Pat the mixture into a 10-inch springform pan, pressing the crumbs firmly in an even layer on the bottom and making sure they come at least halfway up the side of the pan. Bake for 7 to 10 minutes, until the crust is fragrant, dry, and toasty. Let cool, then wrap the entire outside of the pan tightly in two layers of foil, all the way to the top.\nIn the bowl of a stand mixer fitted with the paddle attachment or in a large bowl using a handheld mixer, cream the plain cream cheese and sugar on medium-high speed for about 4 minutes, until incredibly smooth and light. Stop the mixer and scrape down the bottom and sides of the bowl with a rubber spatula. Add the Creole Cream Cheese and vanilla paste and beat on medium-high speed for about 2 minutes, scraping down the bowl once more. Decrease the speed to medium and beat in the eggs, one at a time, incorporating each one before adding the next. Mix just until the batter is smooth and uniform. Continuing to mix past that point, even though the batter won’t look different, only incorporates extra air, which will cause the cheesecake to bubble excessively and the surface to crack as that air tries to escape during the baking process.\nDecrease the oven temperature to 350°F. Pour the batter into the prepared crust and tap the pan gently on the counter a few times to remove any large air bubbles. Place the springform pan in a large baking or roasting pan (just big enough for the springform pan to fit in) and set the pan on the middle rack in the oven. Fill the pan with enough hot water to reach the rim of the springform pan. Bake for about 1 hour, or until the sides of the custard are set and the middle is still just slightly wobbly. Generally, if the entirety of the custard is fully set, your cheesecake is overbaked. Don’t panic—it’ll still be delicious, and you’ll do better next time!\nLet the cheesecake cool in the water until it is about room temperature. (You don’t want to have to try to grab the pan out of hot water if you can help it.) However, if you’re worried that your cheesecake might be slightly overbaked, you’ll want to pull it out rather quickly, and let it cool at room temperature. Refrigerate for at least 3 hours before slicing. The cake can be refrigerated, covered, for up to 4 days.\nIn a large heavy-bottomed sauté pan, heat the butter until melted. Stir in the granulated sugar, brown sugar, and honey and let cook until bubbling. Add the apples and toss to coat. Stir in the lemon zest, lemon juice, salt, cinnamon, cardamom, and ginger; stir to combine. Cook for about 4 minutes, or until the apples just start to soften. Remove from the heat, stir in the vanilla, and transfer to a bowl to cool completely before use. The filling can be made up to 3 days ahead of time and stored in an airtight container in the refrigerator.	03:00:00	8	Creole	Hard
-38	Creole Cream Cheese	A creole recipe featuring Creole Cream Cheese.	In a large heavy-bottomed saucepot over medium heat with a kitchen thermometer attached to the rim, warm the milk and buttermilk to 85°F. Add one-quarter of the rennet tablet and transfer the mixture to a plastic container or bowl. Cover with plastic wrap and then poke a few holes in the plastic to allow the steam to escape. Let stand at room temperature in a cool spot in your house for 48 hours.\nUse a slotted spoon to transfer the solids to a double layer of cheesecloth set over a bowl and discard the liquid. Wrap the solids in the cheesecloth and hang it over the bowl (to catch the whey) in the refrigerator for 24 hours.\nDiscard the whey. Pack the cheese into an airtight plastic container and store in the refrigerator for up to 1 week.	03:00:00	8	Creole	Hard
-39	Buss Up Shut (Paratha Roti)	A trinidadian recipe featuring Buss Up Shut (Paratha Roti).	Whisk milk powder, baking powder, granulated sugar, and 2 cups (240 g) flour in a large shallow bowl. Add about a fourth of ¾ cup warm water (110°) and mix in a wide circular motion with your fingers to gently combine (do not knead). As mixture becomes dry, add more of the water, little by little, and keep mixing gently until a shaggy dough forms; it should be soft and sticky, without dry spots. (Depending on the humidity, you may not need all of the water.)\nDrizzle 1 Tbsp. oil over dough and gently press with your knuckles so that the top of dough is covered with oil. Cover bowl with a damp kitchen towel or plastic wrap and let rest in a warm spot 15 minutes.\nMeanwhile, mix shortening and ghee in a small bowl until smooth.\nTurn out dough onto a lightly floured surface. Flour your hands and gently fold dough over on itself once or twice, then roll into a fat cylinder. Working quickly, without handling the dough too much, divide dough into four equal pieces and gently form each piece into a ball. Cover balls with a damp kitchen towel or plastic wrap and let rest 10 minutes.\nRoll out a dough ball on a lightly floured surface into a 5-6"–diameter round. Brush with a quarter of shortening mixture and sprinkle evenly with flour. Cut a slit halfway across the dough, from the center to the edge. Starting on one side of slit, fold cut edge of dough at about a ¾" interval. Continue folding process until you reach the other side of the slit and have formed a cone. Pinch together edges at wide end of cone to seal, then bring both point ends together at the top and gently push in toward center of cone to create a dimple (you don’t need to push in too far). Push point at narrow end of cone in toward the center. You should now have a ball with a dimple on each end. Transfer to a lightly floured surface and repeat with remaining balls of dough. Cover balls with a damp kitchen towel or plastic wrap and let rest 20 minutes.\nHeat a tawa or griddle over medium until a drop of water immediately sizzles on surface, about 2 minutes.\nMeanwhile, place a ball of dough on a dimpled side on a lightly floured surface. Gently flatten into a round with your hands, turning once if desired, then roll, rotating often, to a ⅛"-thick round, about 10–12".\nBrush tawa with a thin layer of oil. Cook roti until it begins to bubble slightly across the surface, about 20 seconds. Brush surface of roti with oil and continue to cook until bubbles across surface increase and roti is stiff enough on bottom side to turn, about 1 minute more. Turn roti over and brush surface with oil (bubbles may deflate; that’s okay). Using a spatula, move roti around to avoid hot spots and ensure even cooking, pressing on edges and uncooked spots to increase contact with pan. Continue to cook, turning every 30 seconds or so, until cooked through and both sides are speckled with golden brown spots, 1–2 minutes more. Using 2 spatulas, push opposite edges of roti toward the center. Smack down on the bunched roti with the ends of the spatulas to break up and flake, then turn roti over. Repeat process, scrunching and smacking roti from different directions, until flaky and lightly shredded. Transfer to a clean kitchen towel set inside a bowl or basket and wrap up to keep warm. Repeat with remaining dough balls and more oil, adding finished roti to bowl and covering tightly with towel as you go.	01:25:00	8	Trinidadian	Hard
-40	Best Deviled Eggs	A american recipe featuring Best Deviled Eggs.	Cover eggs with cold water by 1 1/2 inches in a 3-quart heavy saucepan and bring to a rolling boil, partially covered. Reduce heat to low and cook eggs, covered completely, 30 seconds. Remove from heat and let stand, covered, 15 minutes. Transfer eggs with a slotted spoon to a bowl of ice and cold water to stop cooking and let stand 5 minutes.\nPeel eggs and halve lengthwise. Carefully remove yolks and mash in a bowl with a fork. Add mayonnaise, mustard, and cayenne and stir with fork until smooth, then season with salt and pepper. Fill pastry bag with yolk mixture and pipe into egg whites.	00:40:00	4	American	Easy
-41	Mango Curry	A indian recipe featuring Mango Curry.	In a bowl, combine mangoes, shallots, green chiles, ginger, garlic, vinegar, and salt and mix well. Set aside for 2 hours.\nIn a large saucepan, combine mango mixture and coconut milk and bring to a boil. Reduce heat and simmer for 5 minutes, or until mangoes are softened.\nHave a splash guard and measured spices nearby. Heat oil in a small frying pan over medium-high heat until nearly smoking. Immediately reduce heat to medium. (You can test the heat of the oil by dropping in a couple of seeds. The oil is at the correct temperature when the seeds crackle, but do not burn.) Add mustard seeds and temper for a few seconds, until they stop popping. (Cover with the splash guard, if needed.) Add red chiles and curry leaves and cook for 15–20 seconds. Add the tempered spice mixture to the saucepan and stir to combine.\nGarnish with fried onions (if using). Serve with rice.\nTempering is a traditional method of extracting optimal flavor from Indian spices, and it is a skill learned with practice! Reducing the heat a little before adding the spices prevents the spices from burning and adding a bitterness to your dish. If they do burn, simply start again with fresh spices.	02:00:00	4	Indian	Hard
-42	Iced Café de Olla	A mexican recipe featuring Iced Café de Olla.	Bring piloncillo, canela, cardamom, allspice, peppercorns, salt, and 1 cup water to a boil in a small saucepan. Reduce heat, cover, and simmer 15 minutes. Add orange zest; let cool.\nStrain spiced syrup through a fine-mesh sieve into a measuring glass; discard spices. (You should have about 1 cup.)\nTo make 1 drink, pour 1 cup cold-brew coffee into an ice-filled glass. Stir in 2–3 Tbsp. spiced syrup; top with 2–3 Tbsp. coconut milk.\nDo Ahead: Syrup can be made 1 week ahead. Cover and chill.	00:10:00	2	Mexican	Easy
-43	Pumpkin Dutch Baby With Pumpkin Butter	A american recipe featuring Pumpkin Dutch Baby With Pumpkin Butter.	Place an 8-inch ovenproof skillet or cast-iron pan in the oven and preheat to 425°.\nOnce the oven reaches temperature, blend 3 large eggs in a blender until well combined and frothy, 1 minute. Add ¼ cup of the pumpkin purée, then 1 cup milk, and then 1 Tbsp. of the butter, blending for 30 seconds after each addition. Add 1 cup all-purpose flour, ¼ tsp. allspice, ¼ tsp. ground ginger, ¼ tsp. nutmeg, ½ tsp. salt, and 1 tsp. of the cinnamon in one addition. Blend again until combined and frothy, 1 minute (scraping down the sides of the blender if necessary).\nPull the hot pan from the oven and add the remaining 2 Tbsp. butter, swirling the pan so it melts evenly across the bottom (it will bubble and brown). Once the butter is melted, immediately pour in the Dutch baby batter and return to the oven. Bake until golden brown and slightly puffed, 20 minutes.\nWhile the Dutch baby bakes, combine ½ cup apple cider, 3 Tbsp. maple syrup, the remaining ½ tsp. cinnamon, a pinch of salt, and the rest of the can of pumpkin purée (about 1 ¼ cups) in a small saucepan. Cook over medium-high heat until the mixture starts to bubble, then reduce to medium and cook, stirring frequently and scraping down the sides of the pot with a spatula, until dark and thickened with no raw pumpkin flavor remaining, 20 to 25 minutes. Slice the Dutch baby (it will start to sink as soon as you take it out of the oven) and serve with the pumpkin butter and powdered sugar.	01:15:00	4	American	Hard
-44	Braised Chicken Legs With Grapes and Fennel	A american recipe featuring Braised Chicken Legs With Grapes and Fennel.	Place a rack in middle of oven; preheat to 375°F. Season chicken legs all over with 3 tsp. salt.\nSwirl 1 Tbsp. oil in a large Dutch oven or other heavy pot to coat and heat over medium-high. Place 2 chicken legs, skin side down, in pot, making sure skin is in direct contact with pan. Cook, undisturbed, until dark golden, about 5 minutes. Turn over and cook until golden on other side, about 2 minutes. Transfer to a large plate. Repeat with remaining 2 chicken legs; reserve pot.\nMeanwhile, working one at a time, stand a bulb, root end down, on a cutting board and slice off a short end to create a flat surface. Turn cut side down and slice ½" thick, starting from the top end of bulb so the root end can hold the layers in place while you slice. Discard last ¼" (root end) of each bulb and pop out and discard tougher center from slices. Transfer fennel to a large bowl and add half of the grapes, ½ tsp. salt, and remaining 1 Tbsp. oil; toss to coat. Set aside.\nReduce heat to medium and combine broth, honey, chile paste, and remaining 1 tsp. salt in reserved pot. Stir to combine and dissolve salt. Place remaining grapes in pot and arrange chicken legs, skin side up and overlapping if needed, over grapes. Top with dressed fennel and grapes. (Don’t worry if it looks crowded: Fennel will soften as it cooks.)\nTransfer pot, uncovered, to oven and roast until fennel is slightly softened, with some crispy, caramelized edges, grapes on top are swollen and browned in spots, and chicken is cooked through, 30–40 minutes. Let cool 5 minutes.\nUsing a slotted spoon or tongs, transfer grapes and fennel to a bowl and chicken to a platter. Place pot over medium-high heat and bring braising liquid to a simmer. Cook until reduced by half (you should have about 1 cup liquid), 8–10 minutes. Remove from heat and stir in vinegar and fennel fronds.\nSpoon sauce over chicken and serve with fennel and grapes alongside.	01:15:00	4	American	Hard
-45	Old-Fashioned Scalloped Potatoes	A american recipe featuring Old-Fashioned Scalloped Potatoes.	Preheat oven to 400°. In a skillet, cook the onion and 2 tablespoons of the butter over moderately low heat, stirring, until it is very soft. In a heavy saucepan, melt 6 tablespoons of the remaining butter over moderately low heat, whisk in the flour, and cook the roux, whisking, for 3 minutes. Add the milk, scalded, in a stream, whisking, and bring the sauce to a boil. Simmer the sauce, whisking, for 1 minute and add salt and pepper to taste.\nPeel the potatoes and slice them ⅛-inch thick. Spread about one third of the sauce in the bottom of a well-buttered 3-quart gratin dish at least 2 ½-inches deep, cover it with a layer of potato slices, overlapping the slices slightly, and cover the potatoes with one third of the onions. Sprinkle the onions with one third of the Cheddar and continue to layer the remaining sauce, potatoes, onions, and Cheddar in the same manner. Sprinkle the top with bread crumbs, and dot it with the remaining 1 tablespoon butter, cut into bits.\nBake the mixture, covered with foil, in the middle of preheated oven for 20 minutes. Remove the foil and bake the potato mixture for 35 minutes more, or until the top is golden and the potatoes are tender.	00:45:00	4	American	Medium
-46	Yogurt and Spice Roasted Salmon	A american recipe featuring Yogurt and Spice Roasted Salmon.	Preheat your oven to its highest setting (with fan if it has one). Line a baking tray with baking paper.\nMix all the marinade ingredients together in a mixing bowl. Add the salmon and turn until well coated in the marinade.\nSpread the salmon out on the prepared baking tray and roast for 10 minutes until cooked through. Remove from the oven and serve immediately with tortilla wraps, tomatoes, finely sliced onion, coriander leaves and Greek yogurt.	00:50:00	4	American	Medium
-47	Pita	A american recipe featuring Pita.	Combine the water and yeast in a large mixing bowl (if you have a stand mixer, use that bowl) and let sit for 5 minutes.\nReserve ½ cup (60 grams) bread flour and add the remaining 4 cups to the mixing bowl along with the canola oil.\nIf you have a stand mixer, fit it with the dough hook and knead the mixture on low speed for about 3 minutes, until a sticky but cohesive dough starts to form. Pause occasionally to scrape down the bowl if the flour is clinging to the sides and bottom or climbing up the hook. If you’re making the dough without a stand mixer, mix it with a wooden spoon. In either case, loosely cover the bowl with plastic wrap or a dish towel and let rest for 30 minutes.\nWith your stand mixer on low or while stirring by hand in the mixing bowl, add the salt and, over the course of 2 or 3 minutes, add the remaining ½ cup flour, 2 tablespoons at a time. The dough should be more tense; it will feel soft but tacky, although it will pull from the sides of the bowl.\nFlour your hands generously and use them to pull the dough onto a clean, unfloured work surface. Cup your hands around the dough, rolling it in short, circular strokes and using the sides of your hands to nudge it into a relatively smooth ball.\nLightly wipe the inside of a large bowl with canola oil and place the dough inside, flipping it once or twice to coat. Loosely cover the bowl and let the dough rise at a warm room temperature for 1 hour.\nAfter 1 hour, the dough will be stretchy but very soft. Leaving it inside the bowl, stretch opposite sides of the dough over the center. Rotate the bowl a quarter- turn and stretch the dough in the same way, then flip the whole mound of dough upside down and cover again. Let rise for 1 hour.\nRepeat this series of folds one more time, allow it to rise at room temperature for 1 hour, then tightly cover the bowl and refrigerate overnight or up to 2 days. The longer the dough is refrigerated, the more flavor it will have. After this rise, it’s ready to be shaped; bear in mind that, once it’s shaped, it will need more time for a final rise, so plan ahead.\nWipe a bit of canola oil on a large baking sheet. Dump the dough onto a clean, dry counter, and use a bench scraper or sharp knife to cut it into eight equal pieces; make clean, decisive cuts rather than use a sawing motion, so you don’t deflate all the air inside.\nLightly flour your hands and place one palm directly over the dough ball, with all your fingertips touching the counter to make a sort of “cage” around the dough. Roll it in brisk, small circles on the countertop so it tightens itself into a smoother, more taut ball.\nSpace the rounds of dough a few inches apart, seam side down, on the sheet, and roll to coat them lightly in oil. Tightly cover the sheet with plastic wrap so the dough doesn’t dry out, and let them rise at room temperature for 2 to 4 more hours, until they’re pillowy.\nMeanwhile, set a baking stone on the center rack of your oven and turn on the broiler. You’re emulating a 700°F wood- burning oven, so you need to give the stone a good long while to preheat before you bake.\nWhen the dough is ready, lightly flour a work surface, and use a bench scraper or thin metal spatula to coax one piece into your palm; be sure you don’t manhandle it or you’ll force out the pockets of air that formed while it rose. Dust a little more flour on the top of the dough and onto your rolling pin.\nWith firm, even pressure, briskly roll the dough a few times along its length. Flip it upside down, rotate it a quarter- turn, and roll it the same way, keeping it as round as possible. Repeat, dusting a little extra flour as needed, until it’s about 6 inches across.\nThis next part happens fast and furiously, so make sure you have no distractions—screaming children and natural disasters will have to wait. Use tongs or a good oven mitt to pull the oven rack with the baking stone partially out. Carefully pick up the pita, drape it over your palm, and slap it down onto the stone as if you’re giving it a high- five (just be careful not to touch the hot stone!). Set a timer for 1 minute, and close the oven. Broilers vary in strength but all are quite hot, so don’t turn your back on the oven or the pita may burn. Check on it— it should puff up and build in color, with some beautiful blistered spots. If it’s still pale, close the oven and let it keep baking for 30- second intervals.\nUse tongs to flip the pita, and let it finish baking with the oven door cracked so you can watch it finish. Pull it out when the second side is as pretty as the first; this can take anywhere from 30 seconds to 2 minutes, depending on your broiler.\nBake off the rest of the dough this way; as you get the hang of it, feel free to bake two pitas at a time. Serve these hot or at room temperature.	01:30:00	8	American	Hard
-48	Veselka's Famous Borscht	A ukrainian recipe featuring Veselka's Famous Borscht.	To make the “beet water,” roughly chop 2 pounds of the beets (select the smaller ones), preferably in a food processor fitted with the metal blade. Place the chopped beets in a large stockpot. Add 10 cups of water and 1 tablespoon vinegar.\nPlace the stockpot over high heat and bring to a boil, then reduce the heat to low, and simmer for 2 hours. (If it seems like the liquid is evaporating too quickly, you may need to cover the pot partially with an offset lid.) The beets should be extremely soft and the liquid bright red.\nStrain the liquid, pressing the cooked beets against the side of the strainer to extract as much liquid as possible. Discard the pulp or reserve. Set aside the beet water. You should have just about 4 cups.\nMeanwhile, place the remaining 1 pound of whole beets in a separate large stockpot. Add water to cover and bring to a boil. Reduce the heat to low, and simmer until the beets are tender-firm, about 40 minutes. When the beets are cooked, add 1 tablespoon white vinegar and set them aside to cool.\nWhen the whole cooked beets are cool enough to handle, peel them; the skins should slip off easily. Grate the peeled beets on the largest holes of a box grater or in a food processor fitted with the grating blade.\nTo make the broth, place the pork butt in a large stockpot and add the beef stock. If necessary, add a little more stock or water to cover. Add the bay leaf, allspice berries, and peppercorns. Bring to a boil, reduce the heat to low, and simmer until the meat is tender and beginning to fall apart, about 2 hours. Set the pork aside to cool. When the pork is cool enough to handle, remove it from the pot and cut the meat into ½-inch cubes. Strain the broth and discard the bay leaf, allspice berries, and peppercorns. Reserve the cubed meat and 4 cups of the broth.\nTo cook the vegetables, place the carrots and celery in a large stockpot and pour the reserved meat broth over them. Bring to a boil, reduce the heat, and simmer until the carrots and celery are just tender, about 8 minutes. Add the cabbage and potatoes and continue to cook until the potatoes and carrots are easily pierced with a pairing knife but keep their shape, 15 to 20 additional minutes. Add the lima beans and cook for 5 additional minutes, just to meld the flavors. Gradually add the remaining 7 tablespoons white vinegar, tasting between additions and stopping when the flavor is to your liking. Remove the soup from the heat and set aside.\nTo compose the soup, in a large soup pot combine the “beet water” and meat broth with the vegetables. Add the cubed pork and the grated beets. Stir to combine and bring to a simmer over low heat. Season to taste with salt and serve immediately.	02:00:00	4	Ukrainian	Hard
-49	Papaya-and-Cubeb-Marinated Snapper With Baked Yam Chips	A american recipe featuring Papaya-and-Cubeb-Marinated Snapper With Baked Yam Chips.	Using a sharp chef’s knife, score skin of each fish fillet in a crosshatch pattern, making cuts about ½" apart. Season fillets on both sides with salt and alligator pepper.\nToast cubeb peppers in a dry small skillet over medium-low heat, shaking occasionally, until fragrant, about 3 minutes. Transfer to a spice mill or mortar and pestle. Let cool and coarsely grind; set aside. Coarsely chop half of papaya into 1" pieces; set remaining half aside. Coarsely chop half of cilantro (leaves and stems); set remaining cilantro aside.\nTransfer chopped papaya to a blender; add oil and blend, adding 1–2 Tbsp. water to get it going if needed, until smooth. Add chopped cilantro, onion, garlic, ginger, ground chile, ¼ tsp. salt, and reserved ground cubeb pepper. Blend mixture to a smooth paste.\nCoat fillets all over with marinade, rubbing into score marks. Place fish, skin side down, in a single layer in a large baking dish. Squeeze juice from half a lemon over. Set remaining lemon half aside for serving. Cover with plastic wrap or a lid and chill at least 2 hours and up to 12 hours.\nFill a large bowl with water. Peel yams and slice in half lengthwise, then slice in half crosswise. Cut each quarter into ½"-thick slabs. (Length of slabs will depend on yam’s size, but you’re going for something that looks like steak fries.) Add yam slices to bowl as you work to prevent oxidation. When all yams are cut, swish in water to remove excess starch, then drain. Refill bowl and repeat process until water is clear, about 2 more times. Add sugar and ½ tsp. salt and stir until dissolved; add the drained chips. (Yams, like many foods that are good for you, can be quite bitter; the sugar will help counter this.) Let soak 30 minutes.\nPlace a rack in middle of oven; preheat to 450°. Drain chips and pat dry with a clean kitchen towel. Transfer to a rimmed baking sheet and drizzle with 2 Tbsp. oil. Season with black pepper, then sprinkle with chili powder and remaining 1 tsp. salt. Toss to coat, then spread out into an even layer. Roast chips, turning halfway through, until golden brown and crisp, about 20 minutes.\nHeat broiler. Scrape off excess marinade from fish and place fillets, skin side up, on another rimmed baking sheet. Broil until browned and crisp on top and cooked through, 5–7 minutes.\nUsing a vegetable peeler, shave reserved papaya into ribbons, pick leaves from reserved cilantro stems, and cut reserved lemon half into wedges.\nTransfer fish to plates and top with papaya and cilantro. Mound yam chips next to fillets. Serve with shito and lemon wedges alongside.	03:00:00	4	American	Hard
-50	Drunk Apricot Shito (Ghanaian Hot Pepper Sauce)	A ghanaian recipe featuring Drunk Apricot Shito (Ghanaian Hot Pepper Sauce).	Place apricots in a small bowl and pour in hot water to cover. Let sit 20 minutes, then drain and coarsely chop. Return apricots to same bowl and add rum; stir to coat. Chill at least 30 minutes and up to 1 day. Drain into a mesh sieve set over another small bowl or container. Reserve apricots and rum separately.\nMelt butter in a medium saucepan over medium heat. Add cinnamon, 3 Tbsp. coconut sugar, and reserved apricots. Cook, stirring occasionally, until apricots are slightly softened and coated in caramel, 6–8 minutes. Add reserved rum and cook, stirring often, until thickened and syrupy, about 5 minutes. Let cool slightly. (Just FYI: You can eat these drunk apricots right away over vanilla ice cream and be very happy.)\nToast grains of selim pods and cubeb peppers in a small skillet over medium-low heat, shaking occasionally, until fragrant, about 3 minutes. Transfer to a spice mill or mortar and pestle and let cool. Grind as well as you can. The grains of selim won’t completely break up, so cracked open but mostly whole is okay—you just want to release some of their flavor.\nHeat oil in a large Dutch oven or other heavy pot over medium. Cook white and red onions, stirring occasionally, until softened and just starting brown, 20–25 minutes. Stir in ground grains of selim and cubeb pepper, garlic, ginger, and remaining 1 tsp. coconut sugar. Cook, stirring occasionally, 5 minutes. Add red pepper flakes, rosemary, thyme, prawn powder, and 1 tsp. salt to pot and cook, stirring occasionally, about 2 minutes. Add drunk apricots along with any syrup and cook, stirring often, about 2 minutes.\nAdd tomato purée to pot and cook, stirring occasionally, 4 minutes, then stir in chile powder. Add broth and fresh chile. Cover pot and cook, stirring occasionally to prevent sticking, until a loose dark brown paste forms, 30–40 minutes. The oil will rise to the surface when the sauce is ready. Remove from heat; taste and season with more salt if needed. If you like texture, leave as is, or blend with an immersion blender (or let it cool slightly and blend it in a blender) to make it smooth. Let cool completely.\nSpoon shito into jars or an airtight container with at least a ¼" layer of oil on top.\nDo ahead: Shito can made 1 week ahead. Cover and chill.\nNote: The amount of chile described in this recipe is what I would classify as pretty hot—some West Africans might call this medium hot, some very hot. Folks familiar with heat will enjoy this, but if you don’t like super-jacked heat you should probably err on the lower end of the range. West African pantry staples can be found at Zoe's Ghana Kitchen.	01:55:00	4	Ghanaian	Hard
 \.
 
 
@@ -647,7 +476,8 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 5	43	1.50	oz
 5	44	0.50	oz
 5	45	2.00	tsp
-5	46	1.00	garnish
+5	162	1.00	garnish
+5	100	1.00	garnish
 6	47	2.00	each
 6	48	1.50	oz
 6	44	0.75	oz
@@ -658,7 +488,7 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 7	53	1.00	cup
 7	44	2.25	tsp
 7	54	1.00	garnish
-7	55	1.00	as listed
+7	109	2.00	each
 8	56	0.25	cup
 8	57	0.75	tsp
 8	58	1.50	oz
@@ -682,7 +512,6 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 9	71	0.50	cup
 9	72	0.50	each
 9	73	2.00	each
-9	74	1.00	as listed
 10	75	1.00	each
 10	76	1.00	each
 10	57	0.50	tsp
@@ -695,7 +524,6 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 10	12	1.00	as listed
 10	81	1.00	to taste
 10	23	1.00	as listed
-10	82	1.00	as listed
 11	83	1.00	each
 11	84	0.50	each
 11	2	1.00	to taste
@@ -740,13 +568,11 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 14	110	1.00	oz
 14	111	4.00	oz
 14	112	2.00	each
-14	113	1.00	as listed
-14	114	1.00	as listed
 15	115	1.50	lb
 15	2	1.00	to taste
 15	6	3.00	tbsp
 15	116	2.00	each
-15	117	1.00	as listed
+15	151	1.00	as listed
 15	118	1.50	cup
 15	119	2.75	cup
 15	120	1.00	each
@@ -757,7 +583,7 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 15	12	4.50	tbsp
 16	123	1.33	cup
 16	124	5.00	tbsp
-16	125	2.50	tsp
+16	2	2.50	tsp
 16	126	4.00	each
 16	127	2.00	each
 16	128	1.00	tsp
@@ -780,7 +606,8 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 17	137	2.00	each
 17	119	1.50	cup
 17	138	6.00	oz
-17	139	1.00	as listed
+17	131	1.00	as listed
+17	132	1.00	as listed
 18	140	6.00	tbsp
 18	141	4.00	each
 18	2	1.00	to taste
@@ -792,7 +619,7 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 19	147	3.00	lb
 19	2	7.50	tsp
 19	21	1.00	lb
-19	148	8.00	oz
+19	66	8.00	oz
 19	6	5.00	tbsp
 19	38	0.75	cup
 19	36	2.00	each
@@ -802,7 +629,6 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 19	150	8.00	each
 19	111	3.50	oz
 19	151	1.00	each
-19	74	1.00	as listed
 20	152	1.00	as listed
 20	65	2.50	oz
 20	153	0.25	cup
@@ -826,23 +652,24 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 20	166	1.00	as listed
 21	167	0.75	cup
 21	168	3.00	cup
-21	169	1.00	clove
+21	36	1.00	clove
 21	170	1.00	each
 21	57	1.50	tsp
-21	171	1.00	cup
-21	172	1.00	as listed
+21	132	1.00	cup
+21	81	1.00	as listed
 21	173	3.00	cup
 21	12	1.00	as listed
-21	174	1.00	as listed
+21	221	1.00	as listed
+21	183	1.00	as listed
 21	93	6.00	each
 21	14	2.00	tbsp
 21	175	2.00	tbsp
 21	176	2.00	each
 22	103	1.00	each
 22	12	2.00	tbsp
-22	177	1.00	tbsp
-22	178	1.00	tsp
-22	172	1.00	as listed
+22	94	1.00	tbsp
+22	8	1.00	tsp
+22	81	1.00	as listed
 22	179	0.25	cup
 22	180	2.00	cup
 22	181	0.50	cup
@@ -850,7 +677,7 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 22	183	0.50	cup
 22	44	0.67	cup
 22	105	1.00	cup
-22	169	1.00	clove
+22	36	1.00	clove
 22	184	1.00	as listed
 23	67	1.50	tbsp + to taste
 23	185	8.00	oz
@@ -862,9 +689,8 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 23	189	2.00	tbsp
 23	56	3.00	tbsp
 23	190	1.00	as listed
-23	191	1.00	as listed
 24	25	2.00	qt
-24	192	1.00	as listed
+24	109	1.00	as listed
 24	2	0.50	tsp
 25	99	1.00	each
 25	193	1.00	each
@@ -878,23 +704,23 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 25	9	0.50	tsp
 25	196	0.50	cup
 25	197	2.00	tbsp
-25	198	4.00	each
-25	191	1.00	as listed
-26	116	4.50	each
-26	199	1.00	tbsp
+25	37	4.00	each
+25	40	1.00	as listed
+26	76	4.50	each
+26	12	1.00	tbsp
 26	2	1.00	tsp
 27	12	2.00	tbsp
 27	15	3.00	tbsp
-27	177	2.00	tsp
+27	94	2.00	tsp
 27	200	1.00	tsp
 27	201	1.00	each
 27	65	1.00	each
 27	36	2.00	each
 27	202	4.00	cup
-27	2	1.00	to taste
+27	81	1.00	to taste
 27	203	1.00	each
 27	204	4.00	each
-27	205	1.00	as listed
+27	132	1.00	as listed
 28	206	2.00	tbsp
 28	207	1.00	lb
 28	76	1.00	each
@@ -909,250 +735,23 @@ COPY public.recipe_ingredient_requirement (recipe_id, ingredient_id, quantity, u
 29	210	2.00	each
 29	211	1.00	tbsp
 29	76	0.50	each
-29	169	2.00	clove
+29	36	2.00	clove
 29	212	1.00	each
-29	213	0.25	tsp
-29	214	1.00	as listed
+29	2	0.25	tsp
+29	9	1.00	as listed
 29	71	1.00	tbsp
 29	215	1.00	as listed
-29	191	1.00	as listed
 30	1	1.00	each
-30	216	1.00	tbsp
+30	153	1.00	tbsp
 30	217	2.00	tbsp
-30	213	1.00	tsp
+30	2	1.00	tsp
 30	218	1.00	each
-30	169	2.00	clove
+30	36	2.00	clove
 30	219	0.25	cup
 30	211	2.00	tbsp
 30	76	1.00	each
 30	220	1.00	cup
 30	215	1.00	as listed
-30	191	1.00	as listed
-31	221	6.00	each
-31	222	1.00	cup
-31	80	0.25	cup
-31	223	1.00	tbsp
-31	224	1.00	tbsp
-31	225	12.50	each
-31	226	0.25	cup
-31	227	6.00	each
-31	228	0.33	cup
-32	36	3.00	each
-32	34	2.00	each
-32	35	1.00	cup
-32	229	1.00	each
-32	230	0.50	each
-32	12	2.00	tbsp
-32	18	2.00	cup
-32	231	1.00	each
-32	232	1.00	each
-32	77	1.00	tsp
-32	2	1.00	tsp
-32	9	0.50	tsp
-32	129	1.50	lb
-32	233	1.00	as listed
-32	234	1.00	as listed
-33	235	3.00	tbsp
-33	236	1.00	tbsp
-33	22	2.00	tbsp
-33	237	1.00	tbsp
-33	23	1.00	tbsp
-33	169	4.00	clove
-34	238	1.00	cup
-34	239	2.00	cup
-34	211	3.00	tbsp
-34	155	0.75	cup
-34	1	1.00	each
-34	76	1.00	each
-34	169	1.00	clove
-34	209	1.00	cup
-34	232	1.00	each
-34	217	2.00	tsp
-34	23	0.50	cup
-34	22	1.00	sprig
-34	93	2.00	each
-34	240	5.00	each
-34	2	1.00	to taste
-34	241	2.00	cup
-34	218	1.00	each
-34	242	0.50	cup
-34	6	1.00	tbsp
-35	243	4.00	lb
-35	36	6.00	each
-35	244	1.00	tbsp
-35	25	1.25	cup
-35	245	4.00	each
-35	246	0.75	cup
-35	9	0.75	tsp
-35	106	0.50	cup
-35	247	1.00	as listed
-36	248	0.75	oz
-36	249	1.50	oz
-36	250	1.50	oz
-36	251	1.00	as listed
-36	252	1.00	as listed
-37	253	2.00	cup
-37	56	93.00	tsp
-37	254	21.00	tsp
-37	2	1.00	tsp
-37	6	35.25	tsp
-37	87	2.00	lb
-37	255	1.33	cup
-37	256	1.00	tsp
-37	37	2.00	each
-37	257	1.00	as listed
-37	175	1.50	tbsp
-37	258	4.00	cup
-37	259	1.50	tsp
-37	44	1.00	tbsp
-37	100	0.75	tsp
-37	187	0.33	tsp
-37	65	0.33	tsp
-37	260	1.00	tsp
-38	261	2.00	qt
-38	262	0.25	cup
-38	263	1.00	each
-39	264	2.25	tsp
-39	265	2.00	tsp
-39	56	2.00	tsp
-39	16	2.00	cup
-39	134	1.00	tbsp
-39	266	2.00	tbsp
-39	67	1.00	tbsp
-39	6	1.00	as listed
-39	267	1.00	as listed
-39	268	1.00	as listed
-40	37	6.00	each
-40	88	0.25	cup
-40	108	1.00	tsp
-40	269	0.13	tsp
-40	270	1.00	as listed
-40	271	1.00	as listed
-41	272	2.00	each
-41	66	4.00	each
-41	273	4.00	each
-41	65	1.00	each
-41	169	3.00	clove
-41	274	3.00	tbsp
-41	2	1.50	tsp
-41	209	3.00	cup
-41	206	1.00	tbsp
-41	275	1.50	tsp
-41	176	4.00	each
-41	225	20.00	each
-41	276	1.00	as listed
-41	277	1.00	as listed
-42	278	0.75	cup
-42	279	1.00	each
-42	221	5.00	each
-42	280	5.00	each
-42	226	1.00	tsp
-42	2	1.00	pinch
-42	281	3.00	each
-42	282	6.50	cup
-42	283	1.00	as listed
-43	37	3.00	each
-43	284	1.00	each
-43	25	1.00	cup
-43	6	3.00	tbsp
-43	16	1.00	cup
-43	100	1.50	tsp
-43	7	0.25	tsp
-43	65	0.25	tsp
-43	285	0.25	tsp
-43	2	1.00	to taste
-43	286	0.50	cup
-43	94	3.00	tbsp
-43	287	1.00	as listed
-43	191	1.00	as listed
-44	288	4.00	each
-44	2	4.50	tsp
-44	12	2.00	tbsp
-44	289	2.00	each
-44	290	1.00	lb
-44	18	1.00	cup
-44	175	0.25	cup
-44	291	4.00	tsp
-44	197	1.00	tbsp
-45	76	2.00	cup
-45	6	9.00	tbsp
-45	16	6.00	tbsp
-45	25	3.50	cup
-45	101	2.50	lb
-45	292	1.50	cup
-45	293	0.33	cup
-46	294	500.00	g
-46	295	4.00	tbsp + to taste
-46	296	1.00	tbsp
-46	297	1.00	each
-46	57	1.00	tsp
-46	298	1.00	tsp
-46	299	1.00	as listed
-46	12	1.00	tsp
-46	300	1.00	as listed
-46	301	1.00	as listed
-46	302	1.00	as listed
-46	76	1.00	as listed
-46	171	1.00	as listed
-47	303	1.50	cup
-47	304	1.00	tsp
-47	305	4.50	cup
-47	211	2.00	tbsp
-47	306	3.50	tsp
-48	158	3.00	lb
-48	307	9.00	tbsp
-48	308	1.00	as listed
-48	309	8.00	cup
-48	232	1.00	each
-48	280	1.00	tsp
-48	226	1.00	tbsp
-48	93	3.00	each
-48	310	3.00	each
-48	311	1.00	each
-48	312	2.00	each
-48	313	1.00	as listed
-48	2	1.00	to taste
-49	314	4.00	each
-49	315	0.25	tsp
-49	316	1.00	as listed
-49	317	0.50	tsp
-49	272	0.50	each
-49	71	1.00	each
-49	12	5.00	tbsp
-49	13	1.00	each
-49	84	1.00	each
-49	65	1.00	piece
-49	318	0.38	tsp
-49	151	1.00	each
-49	319	1.00	lb
-49	320	1.00	tsp
-49	2	1.50	tsp
-49	9	1.00	as listed
-49	321	0.50	tsp
-49	322	1.00	as listed
-49	323	1.00	as listed
-50	324	4.00	oz
-50	325	0.25	cup
-50	6	1.00	tbsp
-50	100	0.25	tsp
-50	326	3.00	tbsp
-50	327	2.00	each
-50	317	0.50	tsp
-50	328	0.50	cup
-50	72	1.00	each
-50	13	1.00	each
-50	36	2.00	each
-50	65	1.00	piece
-50	8	1.00	tbsp
-50	5	1.00	tsp
-50	22	1.00	tsp
-50	329	0.75	tsp
-50	315	1.00	tsp
-50	330	2.00	tbsp
-50	321	3.50	tbsp
-50	119	0.67	cup
-50	331	1.00	each
-50	323	1.00	as listed
 \.
 
 
@@ -1179,16 +778,16 @@ COPY public.user_dietary_restrictions (user_id, dietary_id) FROM stdin;
 --
 
 COPY public.wishlist (wishlist_id, user_id, create_time) FROM stdin;
-1	1	2026-11-30 18:51:14.983153-08
-2	2	2026-11-30 18:51:14.983153-08
-3	3	2026-11-30 18:51:14.983153-08
-4	4	2026-11-30 18:51:14.983153-08
-5	5	2026-11-30 18:51:14.983153-08
-6	6	2026-11-30 18:51:14.983153-08
-7	7	2026-11-30 18:51:14.983153-08
-8	8	2026-11-30 18:51:14.983153-08
-9	9	2026-11-30 18:51:14.983153-08
-10	10	2026-11-30 18:51:14.983153-08
+1	1	2026-12-01 22:30:50.344575-08
+2	2	2026-12-01 22:30:50.344575-08
+3	3	2026-12-01 22:30:50.344575-08
+4	4	2026-12-01 22:30:50.344575-08
+5	5	2026-12-01 22:30:50.344575-08
+6	6	2026-12-01 22:30:50.344575-08
+7	7	2026-12-01 22:30:50.344575-08
+8	8	2026-12-01 22:30:50.344575-08
+9	9	2026-12-01 22:30:50.344575-08
+10	10	2026-12-01 22:30:50.344575-08
 \.
 
 
@@ -1206,47 +805,47 @@ COPY public.wishlist_entry (wishlist_id, recipe_id, quantity) FROM stdin;
 2	6	1
 2	7	1
 2	8	1
-2	36	1
+2	9	1
 3	9	1
 3	10	1
-3	23	1
-3	24	1
-3	41	1
+3	11	1
+3	12	1
+3	13	1
 4	3	1
-4	27	1
-4	30	1
-4	35	1
-4	45	1
+4	4	1
+4	5	1
+4	6	1
+4	7	1
 5	16	1
 5	17	1
 5	18	1
-5	28	1
-5	32	1
+5	19	1
+5	20	1
 6	4	1
 6	12	1
 6	19	1
-6	37	1
-6	44	1
+6	5	1
+6	6	1
 7	20	1
-7	21	1
-7	22	1
-7	29	1
-7	33	1
-8	25	1
-8	26	1
-8	34	1
-8	39	1
-8	42	1
-9	40	1
-9	43	1
-9	46	1
-9	48	1
-9	49	1
+7	1	1
+7	2	1
+7	3	1
+7	4	1
+8	15	1
+8	16	1
+8	17	1
+8	18	1
+8	19	1
+9	6	1
+9	7	1
+9	8	1
+9	9	1
+9	10	1
 10	11	1
-10	31	1
-10	38	1
-10	47	1
-10	50	1
+10	12	1
+10	13	1
+10	14	1
+10	15	1
 \.
 
 
@@ -1261,7 +860,7 @@ SELECT pg_catalog.setval('public.dietary_restrictions_dietary_id_seq', 9, true);
 -- Name: ingredient_ingredient_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.ingredient_ingredient_id_seq', 331, true);
+SELECT pg_catalog.setval('public.ingredient_ingredient_id_seq', 221, true);
 
 
 --
@@ -1275,7 +874,7 @@ SELECT pg_catalog.setval('public.pantry_pantry_id_seq', 10, true);
 -- Name: recipe_recipe_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.recipe_recipe_id_seq', 50, true);
+SELECT pg_catalog.setval('public.recipe_recipe_id_seq', 30, true);
 
 
 --
@@ -1296,5 +895,5 @@ SELECT pg_catalog.setval('public.wishlist_wishlist_id_seq', 10, true);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict kGMykjiLFKVooz6gGhAbfM4FZucdKicQ6h78089njrMBfsPw0VNd3uvjCl7d6bE
+\unrestrict WZ7JAIgNYZNfHVcKO78a1cA2Zxe7tICFQ8CDS0eIffwTgv45RjBRqNcmjAo8UzA
 
