@@ -25,6 +25,7 @@ function ShoppingListPage({ userId }: { userId: number | null }) {
     <>
       <WishlistSection userId={userId} />
       <PantrySection userId={userId} />
+      <ShoppingListSection userId={userId} />
     </>
   );
 }
@@ -151,6 +152,16 @@ function PantrySection({ userId }: { userId: number }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+function ShoppingListSection({ userId }: { userId: number }) {
+  const [shoppingList, setShoppingList] = useState<PantryEntry[]>([]);
+
+  return (
+    <div>
+      <h1>Shopping List</h1>
     </div>
   );
 }

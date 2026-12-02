@@ -493,3 +493,59 @@ def get_user_wishlist_ingredients(user_id: int):
                 )
 
             return wishlist_ingredients
+
+@router.get("/{user_id}/shopping_list")
+def get_user_shopping_list(user_id: int):
+    if not user_exists(user_id):
+        raise HTTPException(status_code=404, detail="User not found")
+
+    wishlist_id_response = get_user_wishlist_id(user_id)
+    wishlist_id = wishlist_id_response["wishlist_id"]
+
+    pantry_id_response = get_user_pantry_id(user_id)
+    pantry_id = pantry_id_response["pantry_id"]
+
+    if not wishlist_id or not pantry_id:
+        raise HTTPException(status_code=404, detail="Wishlist or pantry not found for the given user")
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            
+            cur.execute("""
+                SELECT
+                    i.ingredient_id,
+                    i.name,
+                    SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0) AS quantity,
+                    COALESCE(pe.units, MIN(ri.units)) AS units,
+                    (SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0))
+                        * i.price AS cost
+
+                FROM wishlist_entry we
+
+                JOIN recipe_ingredient_requirement ri
+                    ON we.recipe_id = ri.recipe_id
+
+                JOIN ingredient i
+                    ON ri.ingredient_id = i.ingredient_id
+
+                LEFT JOIN pantry_entry pe
+                    ON pe.ingredient_id = i.ingredient_id
+                    AND pe.pantry_id = %s
+
+                WHERE we.wishlist_id = %s
+
+                GROUP BY
+                    i.ingredient_id,
+                    i.name,
+                    pe.quantity,
+                    pe.units,
+                    i.price
+
+                HAVING SUM(ri.quantity * we.quantity) - COALESCE(pe.quantity, 0) > 0
+
+                ORDER BY i.name
+            """, (wishlist_id, pantry_id))
+
+            shopping_list_ingredients = cur.fetchall()
+
+            return shopping_list_ingredients
